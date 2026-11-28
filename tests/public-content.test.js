@@ -1,0 +1,65 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'vite';
+import {createElement} from 'react';
+import {renderToString} from 'react-dom/server';
+
+test('public page renders published teachers and result years, including empty collections', async () => {
+  const vite = await createServer({configFile:false, server:{middlewareMode:true,hmr:false,ws:false,watch:null},appType:'custom'});
+  try {
+    const {HomeView} = await vite.ssrLoadModule('/src/components/HomeView.tsx');
+    const {defaultContent} = await vite.ssrLoadModule('/src/data/content.ts');
+    const {TopperPortrait} = await vite.ssrLoadModule('/src/components/TopperPortrait.tsx');
+    const {PhotoField} = await vite.ssrLoadModule('/src/components/PhotoField.tsx');
+    const {boardPerformance} = await vite.ssrLoadModule('/src/lib/boardPerformance.ts');
+    const ssc = boardPerformance(defaultContent,'10');
+    assert.deepEqual(ssc.map(row => [row.year,row.percentile]),[[2022,97.03],[2023,99.81],[2024,98.65],[2025,97.76],[2026,93.79]]);
+    assert.equal(ssc.at(-1).topperName,'Divyaraj Rana & Meshwa Gohil');
+    assert.ok(ssc.every(row => row.passRate === undefined));
+    const hsc = boardPerformance(defaultContent,'12');
+    assert.equal(hsc.length,1); assert.equal(hsc[0].year,2026);
+    assert.equal(hsc[0].topperName,'Yuvrajsinh Jadeja'); assert.equal(hsc[0].percentile,94.23);
+    const percentageOnly = structuredClone(defaultContent);
+    percentageOnly.toppers = [{...defaultContent.toppers[0],score:'94.23%'}];
+    assert.equal(boardPerformance(percentageOnly,'12').length,0);
+    const importedTopper = defaultContent.toppers.find(t => t.id === 'hetvi-solanki-2023');
+    assert.ok(importedTopper);
+    const portrait = createElement(TopperPortrait,{topper:importedTopper});
+    assert.match(renderToString(portrait),/ssc-achievers\.jpg/);
+    const removedPhoto = renderToString(createElement(TopperPortrait,{topper:{...importedTopper,photo:''}}));
+    assert.doesNotMatch(removedPhoto,/ssc-achievers\.jpg/);
+    assert.match(removedPhoto,/HS/);
+    const replacedPhoto = renderToString(createElement(TopperPortrait,{topper:{...importedTopper,photo:'/api/images/replaced.png'}}));
+    assert.match(replacedPhoto,/replaced\.png/);
+    assert.doesNotMatch(replacedPhoto,/ssc-achievers\.jpg/);
+    const editorPhoto = renderToString(createElement(PhotoField,{value:'',preview:portrait,disabled:false,uploading:false,onChange:()=>{},onUpload:async()=>{}}));
+    assert.match(editorPhoto,/ssc-achievers\.jpg/);
+    assert.match(editorPhoto,/Remove photo/);
+    assert.match(editorPhoto,/Replace photo/);
+    const props = {onOpenSyllabus:()=>{},onOpenFaculty:()=>{},onBookDemo:()=>{},onNavigateSection:()=>{}};
+    const defaultHtml = renderToString(createElement(HomeView,{...props,content:defaultContent}));
+    assert.match(defaultHtml,/hsc-achiever-heading/);
+    assert.match(defaultHtml,/2022–2026/);
+    assert.match(defaultHtml,/Top Percentile by Year/);
+    assert.ok(defaultHtml.indexOf('Top Percentile by Year') < defaultHtml.indexOf('hsc-achiever-heading'));
+
+    assert.match(defaultHtml,/Yuvrajsinh Jadeja/);
+    assert.match(defaultHtml,/94\.23 PR/);
+    assert.match(defaultHtml,/HSC Science Achievement/);
+    for (const name of ['Roshni Rajput','Lakshita Parmar','Harshit Prajapati','Soham Thakkar','કિન્ના સલાટ','Shrey Parekh','Tanvi Valand']) assert.ok(defaultHtml.includes(name));
+    assert.match(defaultHtml,/ssc-2025-english\.jpg/);
+    assert.match(defaultHtml,/ssc-2025-gujarati\.jpg/);
+    assert.doesNotMatch(defaultHtml,/94\.23%/);
+    const content = structuredClone(defaultContent);
+    content.teachers = [{...content.teachers[0],name:'Published Teacher',id:'published',photo:'/api/images/teacher.png'}];
+    content.results['10'] = [{...{year:2025,passRate:98,topScore:'95%',topperName:'Test Student',initials:'TS',distinctionCount:'75% scored 85%+',highlightSubject:'Mathematics'},year:2028,passRate:99.5,topperName:'Published Topper',photo:'/api/images/spotlight.png'}];
+    content.toppers = [{...content.toppers[0],name:'Photo Topper',photo:'/api/images/topper.png'}];
+    let html = renderToString(createElement(HomeView,{...props,content}));
+    for (const photo of ['teacher','spotlight','topper']) assert.ok(html.includes(`/api/images/${photo}.png`));
+    assert.match(html,/Published Teacher/); assert.match(html,/Published Topper/); assert.match(html,/2028/); assert.match(html,/99\.5%/);
+    content.teachers = []; content.results = {'10':[],'12':[]}; content.toppers = [];
+    html = renderToString(createElement(HomeView,{...props,content}));
+    assert.match(html,/No teachers published/); assert.match(html,/No results published/); assert.match(html,/No toppers published/);
+    assert.doesNotMatch(html,/Published Teacher/);
+  } finally {await vite.close();}
+});
