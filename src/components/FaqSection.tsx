@@ -102,7 +102,7 @@ export function FaqSection({
         {/* Interactive Topic Filter Tabs */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter FAQs by topic"
             className="inline-flex flex-wrap items-center gap-1 p-1 bg-white border border-brand-border rounded-xl"
           >
@@ -112,8 +112,7 @@ export function FaqSection({
                 <button
                   key={tab.id}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   onClick={() => handleCategoryChange(tab.id)}
                   className={`relative px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo ${
                     isActive

@@ -48,25 +48,31 @@ export function Footer({
           </div>
 
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-sm font-semibold text-white">Navigation</h4>
-            <ul className="space-y-2.5 text-sm">
+            <h2 className="text-sm font-semibold text-white">Navigation</h2>
+            <ul className="space-y-1 text-sm">
               <li>
                 <button
                   type="button"
                   onClick={() => onNavigatePage('home')}
-                  className="hover:text-white transition-colors"
+                  className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   Overview
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigateSection('learning-lab')} className="hover:text-white transition-colors">Learning Lab</button>
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('learning-lab')}
+                  className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                >
+                  Learning Lab
+                </button>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={() => onNavigateSection('faculties')}
-                  className="hover:text-white transition-colors"
+                  className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   Our Faculties
                 </button>
@@ -75,7 +81,7 @@ export function Footer({
                 <button
                   type="button"
                   onClick={() => onNavigateSection('results')}
-                  className="hover:text-white transition-colors"
+                  className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   Board Results
                 </button>
@@ -84,7 +90,7 @@ export function Footer({
                 <button
                   type="button"
                   onClick={() => onNavigatePage('about')}
-                  className="hover:text-white transition-colors"
+                  className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   About Us
                 </button>
@@ -93,7 +99,7 @@ export function Footer({
                 <button
                   type="button"
                   onClick={() => onNavigatePage('contact')}
-                  className="hover:text-white transition-colors"
+                  className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   Admissions
                 </button>
@@ -102,13 +108,13 @@ export function Footer({
           </div>
 
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-sm font-semibold text-white">Programs</h4>
-            <ul className="space-y-2.5 text-sm">
+            <h2 className="text-sm font-semibold text-white">Programs</h2>
+            <ul className="space-y-1 text-sm">
               <li>
                 <button
                   type="button"
                   onClick={() => onSelectProgram('foundation')}
-                  className="hover:text-white transition-colors text-left"
+                  className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   Classes 5–8 Foundation
                 </button>
@@ -117,7 +123,7 @@ export function Footer({
                 <button
                   type="button"
                   onClick={() => onSelectProgram('board-prep')}
-                  className="hover:text-white transition-colors text-left"
+                  className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   Classes 9–10 Board Prep
                 </button>
@@ -126,7 +132,7 @@ export function Footer({
                 <button
                   type="button"
                   onClick={() => onSelectProgram('higher-secondary')}
-                  className="hover:text-white transition-colors text-left"
+                  className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   Classes 11–12 Science
                 </button>
@@ -135,13 +141,25 @@ export function Footer({
           </div>
 
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-sm font-semibold text-white">Campus &amp; Hours</h4>
+            <h2 className="text-sm font-semibold text-white">Campus &amp; Hours</h2>
             <ul className="space-y-2.5 text-sm">
               <li>2225, Shraddha Society, Near Ambikanagar, Gotri Road, Vadodara, Gujarat 390021</li>
               <li className="font-mono text-xs text-white/90 tabular-nums">
-                +91 90165 46909
+                <a
+                  href="tel:+919016546909"
+                  className="hover:text-white underline-offset-4 hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                >
+                  +91 90165 46909
+                </a>
               </li>
-              <li>arunkumarpatel2225@gmail.com</li>
+              <li>
+                <a
+                  href="mailto:arunkumarpatel2225@gmail.com"
+                  className="hover:text-white underline-offset-4 hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                >
+                  arunkumarpatel2225@gmail.com
+                </a>
+              </li>
               <li>
                 <a
                   href={WHATSAPP_CONTACT_URL}

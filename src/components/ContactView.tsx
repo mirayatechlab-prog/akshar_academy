@@ -95,6 +95,18 @@ export function ContactView({ prefillClass, prefillNote }: ContactViewProps) {
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      const firstInvalidId = validationErrors.name
+        ? 'enquiry-name'
+        : validationErrors.phone
+          ? 'enquiry-phone'
+          : validationErrors.email
+            ? 'enquiry-email'
+            : validationErrors.selectedClass
+              ? 'enquiry-class'
+              : validationErrors.message
+                ? 'enquiry-message'
+                : null;
+      if (firstInvalidId) document.getElementById(firstInvalidId)?.focus();
       return;
     }
     setErrors({}); setSubmitError(''); setCopiedRef(false);
@@ -208,7 +220,12 @@ export function ContactView({ prefillClass, prefillNote }: ContactViewProps) {
                         Admissions Helpline
                       </h3>
                       <p className="mt-0.5 text-sm font-mono text-slate-700 tabular-nums">
-                        +91 90165 46909
+                        <a
+                          href="tel:+919016546909"
+                          className="hover:text-brand-indigo underline-offset-4 hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo"
+                        >
+                          +91 90165 46909
+                        </a>
                       </p>
                     </div>
                   </div>
@@ -244,7 +261,12 @@ export function ContactView({ prefillClass, prefillNote }: ContactViewProps) {
                         Email Desk
                       </h3>
                       <p className="mt-0.5 text-sm text-slate-600">
-                        arunkumarpatel2225@gmail.com
+                        <a
+                          href="mailto:arunkumarpatel2225@gmail.com"
+                          className="hover:text-brand-indigo underline-offset-4 hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo"
+                        >
+                          arunkumarpatel2225@gmail.com
+                        </a>
                       </p>
                     </div>
                   </div>
@@ -299,6 +321,13 @@ export function ContactView({ prefillClass, prefillNote }: ContactViewProps) {
                     </span>
                   </li>
                 </ol>
+              </div>
+
+              <div className="bg-white rounded-2xl border border-brand-border p-7">
+                <h3 className="text-base font-bold text-brand-ink">
+                  Available Batches &amp; Mediums
+                </h3>
+                <CourseOfferings />
               </div>
             </ScrollReveal>
 
@@ -430,8 +459,6 @@ export function ContactView({ prefillClass, prefillNote }: ContactViewProps) {
                       time slot.
                     </p>
 
-                    <CourseOfferings />
-
                     {submitError && <p role="alert" className="mt-5 rounded-lg bg-red-50 p-3 text-sm text-red-800">{submitError}{errors.form ? ` ${errors.form}` : ''}</p>}
                     <fieldset disabled={submitting} className="contents">
                     <div className="hidden" aria-hidden="true">
@@ -486,6 +513,7 @@ export function ContactView({ prefillClass, prefillNote }: ContactViewProps) {
                           id="enquiry-phone"
                           maxLength={20}
                           autoComplete="tel"
+                          inputMode="tel"
                           type="tel"
                           value={phone}
                           onChange={(e) => {

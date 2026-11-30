@@ -17,12 +17,22 @@ import {
   type ProgramItem,
 } from './data/academyData';
 
+function pageFromPath(pathname: string): PageView {
+  if (/^\/about\/?$/.test(pathname)) return 'about';
+  if (/^\/contact\/?$/.test(pathname)) return 'contact';
+  return 'home';
+}
+
 export default function App() {
   const [content, setContent] = useState(defaultContent);
   const [contentLoaded, setContentLoaded] = useState(false);
   const [isAdmin, setIsAdmin] = useState(/^\/admin\/?$/.test(window.location.pathname));
+  const [activePage, setActivePage] = useState<PageView>(() => pageFromPath(window.location.pathname));
   useEffect(() => {
-    const updateRoute = () => setIsAdmin(/^\/admin\/?$/.test(window.location.pathname));
+    const updateRoute = () => {
+      setIsAdmin(/^\/admin\/?$/.test(window.location.pathname));
+      setActivePage(pageFromPath(window.location.pathname));
+    };
     window.addEventListener('popstate', updateRoute);
     return () => window.removeEventListener('popstate', updateRoute);
   }, []);
@@ -36,7 +46,6 @@ export default function App() {
   }, []);
   const pendingSection = useRef<string | null>(null);
   const [homeElement, setHomeElement] = useState<HTMLDivElement | null>(null);
-  const [activePage, setActivePage] = useState<PageView>('home');
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [selectedProgram, setSelectedProgram] = useState<ProgramItem | null>(
     null
@@ -50,7 +59,8 @@ export default function App() {
   }>({});
 
   const navigatePage = useCallback((page: PageView) => {
-    if (/^\/admin\/?$/.test(window.location.pathname)) window.history.pushState({}, '', '/');
+    const targetPath = page === 'home' ? '/' : `/${page}`;
+    if (window.location.pathname !== targetPath) window.history.pushState({}, '', targetPath);
     setIsAdmin(false);
     pendingSection.current = null;
     setActivePage(page);
@@ -61,7 +71,7 @@ export default function App() {
   }, []);
 
   const navigateSection = useCallback((sectionId: string) => {
-    if (/^\/admin\/?$/.test(window.location.pathname)) window.history.pushState({}, '', '/');
+    if (window.location.pathname !== '/') window.history.pushState({}, '', '/');
     setIsAdmin(false);
     setActivePage('home');
     setActiveSection(sectionId);
@@ -71,7 +81,7 @@ export default function App() {
 
   const handleBookDemo = useCallback(
     (prefillClass?: string, prefillNote?: string) => {
-      if (/^\/admin\/?$/.test(window.location.pathname)) window.history.pushState({}, '', '/');
+      if (window.location.pathname !== '/contact') window.history.pushState({}, '', '/contact');
       setIsAdmin(false);
       pendingSection.current = null;
       setEnquiryPrefill({ cls: prefillClass, note: prefillNote });
@@ -132,7 +142,7 @@ export default function App() {
 
         {!isAdmin && contentLoaded && content.announcement.enabled && <aside aria-label="Announcement" className="bg-brand-indigo text-white px-6 py-3 text-center text-sm font-medium break-words">{content.announcement.text}</aside>}
         <main className="flex-1">
-          {isAdmin ? <AdminPanel onPublished={setContent} /> : !contentLoaded ? <p className="p-8 text-center" role="status">Loading academy…</p> : <>
+          {isAdmin ? <AdminPanel onPublished={setContent} /> : <>
           <AnimatePresence mode="wait" initial={false}>
             {activePage === 'home' && (
               <motion.div
