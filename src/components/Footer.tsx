@@ -1,3 +1,4 @@
+import { followInternalLink } from '../lib/followInternalLink';
 import {Youtube, Facebook, Instagram} from 'lucide-react';
 import { COURSE_OFFERINGS, WHATSAPP_CONTACT_URL, type PageView } from '../data/academyData';
 import { AcademicBgMotifs } from './AcademicBgMotifs';
@@ -20,14 +21,14 @@ export function Footer({
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           <div className="lg:col-span-5 space-y-5">
-            <button
-              type="button"
-              onClick={() => onNavigatePage('home')}
+            <a
+              href="/"
+              onClick={event => followInternalLink(event, () => onNavigatePage('home'))}
               aria-label="Akshar Academy Home"
               className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-xl"
             >
               <BrandLogo variant="onDark" size="lg" />
-            </button>
+            </a>
             <p className="text-sm leading-relaxed text-slate-300/80 max-w-sm">
               Building strong academic foundations and board exam confidence for
               Classes 5–12 through small-batch, concept-driven mentorship in
@@ -51,58 +52,58 @@ export function Footer({
             <h2 className="text-sm font-semibold text-white">Navigation</h2>
             <ul className="space-y-1 text-sm">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigatePage('home')}
+                <a
+                  href="/"
+                  onClick={event => followInternalLink(event, () => onNavigatePage('home'))}
                   className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   Overview
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateSection('learning-lab')}
+                <a
+                  href="/#learning-lab"
+                  onClick={event => followInternalLink(event, () => onNavigateSection('learning-lab'))}
                   className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   Learning Lab
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateSection('faculties')}
+                <a
+                  href="/#faculties"
+                  onClick={event => followInternalLink(event, () => onNavigateSection('faculties'))}
                   className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   Our Faculties
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateSection('results')}
+                <a
+                  href="/#results"
+                  onClick={event => followInternalLink(event, () => onNavigateSection('results'))}
                   className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   Board Results
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigatePage('about')}
+                <a
+                  href="/about"
+                  onClick={event => followInternalLink(event, () => onNavigatePage('about'))}
                   className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   About Us
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigatePage('contact')}
+                <a
+                  href="/contact"
+                  onClick={event => followInternalLink(event, () => onNavigatePage('contact'))}
                   className="inline-flex min-h-9 items-center rounded px-1 -mx-1 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   Admissions
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -178,7 +179,7 @@ export function Footer({
 
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
           <span>© 2026 Akshar Academy. All rights reserved.</span>
-          <a href="/mirayatech.in" className="hover:text-white underline underline-offset-4">Made with ❤️ by Miraya Tech Lab.</a>
+          <a href="https://mirayatech.in" className="hover:text-white underline underline-offset-4">Made with ❤️ by Miraya Tech Lab.</a>
         </div>
       </div>
     </footer>

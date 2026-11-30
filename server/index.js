@@ -83,7 +83,7 @@ async function body(req, maxBytes = 512000) {
 
 const token = req => /(?:^|;\s*)akshar_session=([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie || '')?.[1];
 const cookie = (value, age) => `akshar_session=${value}; HttpOnly; SameSite=Strict; Path=/api; Max-Age=${age}${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`;
-const types = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml', '.woff2':'font/woff2'};
+const types = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.xml':'application/xml', '.txt':'text/plain', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml', '.woff2':'font/woff2'};
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
@@ -196,12 +196,26 @@ const server = http.createServer(async (req, res) => {
       return send(res, 404, {error:'Not found.'});
     }
     if (!['GET','HEAD'].includes(req.method)) return send(res, 405, {error:'Method not allowed.'});
-    const file = resolve(dist, '.' + decodeURIComponent(path));
+    const route = path.replace(/\/$/, '') || '/';
+    const page = route === '/' ? 'index.html' : ['/about','/contact','/admin'].includes(route) ? `${route.slice(1)}.html` : null;
+    if (/^\/(?:index|about|contact|admin)\.html$/.test(path) || (page && route !== path)) {
+      const destination = page ? route : path === '/index.html' ? '/' : path.slice(0, -5);
+      res.writeHead(308, {Location:destination + url.search});
+      return res.end();
+    }
+    const file = resolve(dist, page ?? '.' + decodeURIComponent(path));
     if (file !== dist && !file.startsWith(dist + sep)) return send(res, 403, {error:'Forbidden.'});
-    let data; let extension = extname(file);
+    let data;
     try { data = await readFile(file); }
-    catch { if (extension) return send(res, 404, {error:'Not found.'}); data = await readFile(resolve(dist, 'index.html')); extension = '.html'; }
-    res.writeHead(200, {'Content-Type':types[extension] || 'application/octet-stream','X-Content-Type-Options':'nosniff'});
+    catch (error) {
+      if (error.code === 'ENOENT' || error.code === 'ENOTDIR' || error.code === 'EISDIR') return send(res, 404, {error:'Not found.'});
+      throw error;
+    }
+    res.writeHead(200, {
+      'Content-Type':types[extname(file)] || 'application/octet-stream',
+      'X-Content-Type-Options':'nosniff',
+      ...(route === '/admin' ? {'X-Robots-Tag':'noindex'} : {}),
+    });
     res.end(req.method === 'HEAD' ? undefined : data);
   } catch (error) {
     console.error(error.message);

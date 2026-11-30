@@ -30,7 +30,6 @@ import {
 } from './MotionPrimitives';
 import { ResilientImage } from './ResilientImage';
 import { TopperPortrait } from './TopperPortrait';
-import { GoogleReviews } from './GoogleReviews';
 import { StudentProgress } from './StudentProgress';
 import { TopperStories } from './TopperStories';
 import { boardPerformance } from '../lib/boardPerformance';

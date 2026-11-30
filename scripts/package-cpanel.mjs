@@ -33,7 +33,7 @@ try {
   },null,2)+'\n');
   await writeFile(join(stage,'.env.production.example'),[
     'NODE_ENV=production',
-    'APP_ORIGIN=https://aksharacademy.mirayatech.in',
+    'APP_ORIGIN=https://akshar-academy.in',
     'ADMIN_PASSWORD=REPLACE_WITH_A_NEW_STRONG_PASSWORD',
     'CONTENT_FILE=/home/CPANEL_USERNAME/akshar-academy-data/content.json',
     'UPLOAD_DIR=/home/CPANEL_USERNAME/akshar-academy-data/uploads',
