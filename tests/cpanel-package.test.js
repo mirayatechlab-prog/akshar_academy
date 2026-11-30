@@ -43,7 +43,7 @@ test('cPanel archive boots with the CommonJS Passenger entry point and productio
     assert.equal(published.status,200);
     assert.equal(JSON.parse(await readFile(join(directory,'private/content.json'),'utf8')).announcement.text,snapshot.content.announcement.text);
 
-    const enquiry = {submissionId:randomUUID(),name:'Packaged Parent',phone:'9016546909',email:'',selectedClass:'Class 8',demoSlot:'Weekday Evening · 4:30 PM',message:'Production archive check'};
+    const enquiry = {submissionId:randomUUID(),name:'Packaged Parent',phone:'9016546909',email:'',selectedClass:'Class 8',demoSlot:'2:30 PM to 4:30 PM',message:'Production archive check'};
     const submitted = await fetch(base+'/api/enquiries',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(enquiry)});
     assert.equal(submitted.status,201);
     const inbox = await (await fetch(base+'/api/enquiries',{headers:{Cookie:cookie}})).json();

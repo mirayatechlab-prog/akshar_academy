@@ -27,6 +27,15 @@ let content;
 try { content = JSON.parse(await readFile(dataFile, 'utf8')); }
 catch (error) { if (error.code !== 'ENOENT') throw error; content = defaults; }
 if (!validContent(content)) throw new Error('Invalid content file. Restore a valid backup before starting.');
+// Older saved topper records may predate these fields in the published defaults.
+const defaultToppers = new Map(defaults.toppers.map(topper => [topper.id, topper]));
+content.toppers = content.toppers.map(topper => {
+  const original = defaultToppers.get(topper.id);
+  const personalReview = topper.personalReview ?? original?.personalReview;
+  const schoolRank = topper.schoolRank ?? original?.schoolRank;
+  const photo = topper.photo ?? original?.photo;
+  return {...topper,personalReview,schoolRank,photo};
+});
 let revision = randomBytes(16).toString('hex');
 let saving = false;
 const sessions = new Map();
@@ -39,6 +48,28 @@ setInterval(() => {
   for (const [key, value] of enquiryAttempts) if (value.until <= now) enquiryAttempts.delete(key);
 }, 60000).unref();
 const send = (res, status, body) => { res.writeHead(status, {'Content-Type':'application/json', 'Cache-Control':'no-store'}); res.end(JSON.stringify(body)); };
+const googlePlaceId = process.env.GOOGLE_PLACE_ID?.trim();
+const googlePlacesKey = process.env.GOOGLE_PLACES_API_KEY?.trim();
+let pendingGoogleReviews;
+
+async function loadGoogleReviews() {
+  const response = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(googlePlaceId)}`, {
+    headers: {
+      'X-Goog-Api-Key': googlePlacesKey,
+      'X-Goog-FieldMask': 'rating,userRatingCount,reviews,googleMapsUri,googleMapsLinks',
+    },
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) return null;
+  const place = await response.json();
+  return {
+    rating: place.rating,
+    userRatingCount: place.userRatingCount,
+    reviews: place.reviews,
+    googleMapsUri: place.googleMapsLinks?.reviewsUri || place.googleMapsUri,
+  };
+}
+
 async function body(req, maxBytes = 512000) {
   let bytes = 0; let exceeded = false; const chunks = [];
   for await (const chunk of req) {
@@ -73,6 +104,19 @@ const server = http.createServer(async (req, res) => {
       }
       const currentToken = token(req);
       const authenticated = (sessions.get(currentToken) || 0) > Date.now();
+      if (path === '/api/google-reviews' && req.method === 'GET') {
+        const maps = new URL('https://www.google.com/maps/search/');
+        maps.searchParams.set('api', '1');
+        maps.searchParams.set('query', 'Akshar Academy Gotri Road Vadodara');
+        if (googlePlaceId) maps.searchParams.set('query_place_id', googlePlaceId);
+        const fallback = {googleMapsUri: maps.href};
+        if (!googlePlaceId || !googlePlacesKey) return send(res, 200, fallback);
+        pendingGoogleReviews ??= loadGoogleReviews().catch(() => null).finally(() => {
+          pendingGoogleReviews = undefined;
+        });
+        const place = await pendingGoogleReviews;
+        return send(res, 200, place || fallback);
+      }
       if (path === '/api/content' && req.method === 'GET') return send(res, 200, {content, revision});
       if (path === '/api/session' && req.method === 'GET') return send(res, 200, {authenticated});
       if (path === '/api/login' && req.method === 'POST') {

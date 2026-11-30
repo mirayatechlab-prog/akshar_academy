@@ -171,7 +171,7 @@ export function Footer({
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
-              <li className="text-slate-400">Mon–Sat · 9:00 AM – 7:00 PM</li>
+              <li className="text-slate-400">Mon–Sat · 9:00 AM – 9:00 PM</li>
             </ul>
           </div>
         </div>
