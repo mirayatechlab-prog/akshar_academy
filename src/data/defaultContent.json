@@ -1,0 +1,499 @@
+{
+  "announcement": {
+    "enabled": true,
+    "text": "Admissions open for 2026–27 · Classes 5–10 and 11–12 Science · Board + GUJCET + JEE + NEET. Call 9016546909."
+  },
+  "teachers": [
+    {
+      "id": "arun",
+      "name": "Arun Sir",
+      "dept": "math",
+      "deptLabel": "Mathematics & Science",
+      "role": "Founder & Director · Mathematics & Science",
+      "qualification": "M.E. Electronics",
+      "experience": "15 Years Experience",
+      "classes": "Classes 5–12",
+      "defaultEnquiryClass": "Class 10 (Board Batch)",
+      "photo": "/assets/academy/arun.jpg",
+      "bio": "Arun Sir teaches Mathematics & Science at Akshar Academy, with 15 years of teaching experience.",
+      "specialties": [
+        "Mathematics",
+        "Science"
+      ],
+      "highlights": [
+        "M.E. Electronics",
+        "15 years of teaching experience"
+      ]
+    },
+    {
+      "id": "angit",
+      "name": "Angit Sir",
+      "dept": "science",
+      "deptLabel": "Physics",
+      "role": "Physics Faculty",
+      "qualification": "M.Sc., B.Ed.",
+      "experience": "20 Years Experience",
+      "classes": "Classes 11–12 Science",
+      "defaultEnquiryClass": "Class 12 (Board Batch)",
+      "photo": "/assets/academy/angit.jpg",
+      "bio": "Angit Sir teaches Physics at Akshar Academy, with 20 years of teaching experience.",
+      "specialties": [
+        "Physics"
+      ],
+      "highlights": [
+        "M.Sc., B.Ed.",
+        "20 years of teaching experience"
+      ]
+    },
+    {
+      "id": "jignesh",
+      "name": "Jignesh Sir",
+      "dept": "math",
+      "deptLabel": "Mathematics, Science & Gujarati",
+      "role": "Mathematics, Science & Gujarati Faculty",
+      "qualification": "B.Sc.",
+      "experience": "10 Years Experience",
+      "classes": "Classes 5–10",
+      "defaultEnquiryClass": "Class 10 (Board Batch)",
+      "photo": "/assets/academy/jignesh.jpg",
+      "bio": "Jignesh Sir teaches Mathematics, Science & Gujarati at Akshar Academy, with 10 years of teaching experience.",
+      "specialties": [
+        "Mathematics",
+        "Science",
+        "Gujarati"
+      ],
+      "highlights": [
+        "B.Sc.",
+        "10 years of teaching experience"
+      ]
+    },
+    {
+      "id": "dharmesh",
+      "name": "Dharmesh Sir",
+      "dept": "commerce",
+      "deptLabel": "English",
+      "role": "English Faculty",
+      "qualification": "B.Sc.",
+      "experience": "25 Years Experience",
+      "classes": "Classes 5–10",
+      "defaultEnquiryClass": "Class 10 (Board Batch)",
+      "photo": "/assets/academy/dharmesh.jpg",
+      "bio": "Dharmesh Sir teaches English at Akshar Academy, with 25 years of teaching experience.",
+      "specialties": [
+        "English"
+      ],
+      "highlights": [
+        "B.Sc.",
+        "25 years of teaching experience"
+      ]
+    },
+    {
+      "id": "jayraj",
+      "name": "Jayraj Sir",
+      "dept": "commerce",
+      "deptLabel": "English",
+      "role": "English Faculty",
+      "qualification": "M.A., B.Ed.",
+      "experience": "6 Years Experience",
+      "classes": "Classes 5–10",
+      "defaultEnquiryClass": "Class 10 (Board Batch)",
+      "photo": "/assets/academy/jayraj.jpg",
+      "bio": "Jayraj Sir teaches English at Akshar Academy, with 6 years of teaching experience.",
+      "specialties": [
+        "English"
+      ],
+      "highlights": [
+        "M.A., B.Ed.",
+        "6 years of teaching experience"
+      ]
+    },
+    {
+      "id": "ganesh",
+      "name": "Ganesh Sir",
+      "dept": "commerce",
+      "deptLabel": "Social Science",
+      "role": "Social Science Faculty",
+      "qualification": "M.A.",
+      "experience": "12 Years Experience",
+      "classes": "Classes 5–10",
+      "defaultEnquiryClass": "Class 10 (Board Batch)",
+      "photo": "/assets/academy/ganesh.jpg",
+      "bio": "Ganesh Sir teaches Social Science at Akshar Academy, with 12 years of teaching experience.",
+      "specialties": [
+        "Social Science"
+      ],
+      "highlights": [
+        "M.A.",
+        "12 years of teaching experience"
+      ]
+    },
+    {
+      "id": "tushar",
+      "name": "Tushar Sir",
+      "dept": "math",
+      "deptLabel": "Mathematics & Science",
+      "role": "Mathematics & Science Faculty",
+      "qualification": "M.E. Civil",
+      "experience": "2 Years Experience",
+      "classes": "Classes 5–10",
+      "defaultEnquiryClass": "Class 10 (Board Batch)",
+      "photo": "/assets/academy/tushar.jpg",
+      "bio": "Tushar Sir teaches Mathematics & Science at Akshar Academy, with 2 years of teaching experience.",
+      "specialties": [
+        "Mathematics",
+        "Science"
+      ],
+      "highlights": [
+        "M.E. Civil",
+        "2 years of teaching experience"
+      ]
+    },
+    {
+      "id": "hitesh",
+      "name": "Hitesh Sir",
+      "dept": "science",
+      "deptLabel": "Chemistry",
+      "role": "Chemistry Faculty",
+      "qualification": "M.Sc., B.Ed.",
+      "experience": "20 Years Experience",
+      "classes": "Classes 11–12 Science",
+      "defaultEnquiryClass": "Class 12 (Board Batch)",
+      "photo": "/assets/academy/hitesh.png",
+      "bio": "Hitesh Sir teaches Chemistry at Akshar Academy, with 20 years of teaching experience.",
+      "specialties": [
+        "Chemistry"
+      ],
+      "highlights": [
+        "M.Sc., B.Ed.",
+        "20 years of teaching experience"
+      ]
+    }
+  ],
+  "results": {
+    "10": [],
+    "12": []
+  },
+  "toppers": [
+    {
+      "id": "yuvrajsinh-jadeja-2026",
+      "cls": "12",
+      "year": 2026,
+      "name": "Yuvrajsinh Jadeja",
+      "initials": "YJ",
+      "score": "94.23 PR",
+      "distinction": "HSC Board 2026 · Class 12 Science",
+      "accentTone": "bg-brand-ink text-white",
+      "photo": "/assets/academy/yuvrajsinh-jadeja.png"
+    },
+    {
+      "id": "hetvi-solanki-2023",
+      "cls": "10",
+      "year": 2023,
+      "name": "Hetvi Solanki",
+      "initials": "HS",
+      "score": "99.81 PR",
+      "distinction": "G.E.B. · 561/600 · Grade A1 · Rank 1ST",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "bhakti-trivedi-2024",
+      "cls": "10",
+      "year": 2024,
+      "name": "Bhakti Trivedi",
+      "initials": "BT",
+      "score": "98.65 PR",
+      "distinction": "BANJAMIN · 560/600 · Grade A1 · Rank 1ST",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "meghal-rohit-2023",
+      "cls": "10",
+      "year": 2023,
+      "name": "Meghal Rohit",
+      "initials": "MR",
+      "score": "98.53 PR",
+      "distinction": "UTKARSH VIDYALAYA · 532/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "prince-rohit-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "Prince Rohit",
+      "initials": "PR",
+      "score": "97.76 PR",
+      "distinction": "GAYATRI VIDYALAYA · 554/600 · Grade A1 · Rank 1ST",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "krish-prajapati-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "Krish Prajapati",
+      "initials": "KP",
+      "score": "97.27 PR",
+      "distinction": "GAYATRI VIDYALAYA · 550/600 · Grade A1 · Rank 2ND",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "hansika-kaduskar-2022",
+      "cls": "10",
+      "year": 2022,
+      "name": "Hansika Kaduskar",
+      "initials": "HK",
+      "score": "97.03 PR",
+      "distinction": "SABARI VIDYALAYA · 526/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "darshil-makwana-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "Darshil Makwana",
+      "initials": "DM",
+      "score": "96.63 PR",
+      "distinction": "VIDYA MANDIR · 545/600 · Grade A1 · Rank 2ND",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "devanshu-kekan-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "Devanshu Kekan",
+      "initials": "DK",
+      "score": "96.07 PR",
+      "distinction": "BRIGHT DAY SCHOOL · 541/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "harish-suthar-2024",
+      "cls": "10",
+      "year": 2024,
+      "name": "Harish Suthar",
+      "initials": "HS",
+      "score": "95.24 PR",
+      "distinction": "A.P.S. · 532/600 · Grade A2 · Rank 1ST",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "dev-parmar-2024",
+      "cls": "10",
+      "year": 2024,
+      "name": "Dev Parmar",
+      "initials": "DP",
+      "score": "95.24 PR",
+      "distinction": "UTKARSH VIDYALAYA · 532/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "deep-parmar-2024",
+      "cls": "10",
+      "year": 2024,
+      "name": "Deep Parmar",
+      "initials": "DP",
+      "score": "94.92 PR",
+      "distinction": "UTKARSH VIDYALAYA · 530/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "ved-parekh-2022",
+      "cls": "10",
+      "year": 2022,
+      "name": "Ved Parekh",
+      "initials": "VP",
+      "score": "94.5 PR",
+      "distinction": "UTKARSH VIDYALAYA · 503/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "yuvrajsinh-2024",
+      "cls": "10",
+      "year": 2024,
+      "name": "Yuvrajsinh",
+      "initials": "Y",
+      "score": "94.1 PR",
+      "distinction": "RELIANCE · 525/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "divyaraj-rana-2026",
+      "cls": "10",
+      "year": 2026,
+      "name": "Divyaraj Rana",
+      "initials": "DR",
+      "score": "93.79 PR",
+      "distinction": "BANJAMIN · 531/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "meshwa-gohil-2026",
+      "cls": "10",
+      "year": 2026,
+      "name": "Meshwa Gohil",
+      "initials": "MG",
+      "score": "93.79 PR",
+      "distinction": "UTKARSH VIDYALAYA · 531/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "vikas-kumhar-2024",
+      "cls": "10",
+      "year": 2024,
+      "name": "Vikas Kumhar",
+      "initials": "VK",
+      "score": "93.7 PR",
+      "distinction": "BANJAMIN · 523/600 · Grade A2 · Rank 3RD",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "dhruv-talpada-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "Dhruv Talpada",
+      "initials": "DT",
+      "score": "92.89 PR",
+      "distinction": "UTKARSH VIDYALAYA · 521/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "mihir-talpada-2022",
+      "cls": "10",
+      "year": 2022,
+      "name": "Mihir Talpada",
+      "initials": "MT",
+      "score": "92.61 PR",
+      "distinction": "SWAMINARYAN VID. · 489/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "vrajraj-gohil-2026",
+      "cls": "10",
+      "year": 2026,
+      "name": "Vrajraj Gohil",
+      "initials": "VG",
+      "score": "92.24 PR",
+      "distinction": "BANJAMIN · 524/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "charvi-vyas-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "Charvi Vyas",
+      "initials": "CV",
+      "score": "90.87 PR",
+      "distinction": "VIDYA MANDIR · 510/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "veer-vaghela-2026",
+      "cls": "10",
+      "year": 2026,
+      "name": "Veer Vaghela",
+      "initials": "VV",
+      "score": "90.67 PR",
+      "distinction": "BANJAMIN · 514/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "manav-patil-2024",
+      "cls": "10",
+      "year": 2024,
+      "name": "Manav Patil",
+      "initials": "MP",
+      "score": "89.75 PR",
+      "distinction": "G.E.B. · 501/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "syam-gujarya-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "Syam Gujarya",
+      "initials": "SG",
+      "score": "89.46 PR",
+      "distinction": "VIDYA MANDIR · 503/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "aryan-garg-2024",
+      "cls": "10",
+      "year": 2024,
+      "name": "Aryan Garg",
+      "initials": "AG",
+      "score": "88.91 PR",
+      "distinction": "VIDYA MANDIR · 497/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "roshni-rajput-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "Roshni Rajput",
+      "initials": "RR",
+      "score": "88.22 PR",
+      "distinction": "GSEB SSC 2025 · Vithal Vidyalaya · School Rank 2",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "lakshita-parmar-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "Lakshita Parmar",
+      "initials": "LP",
+      "score": "88.01 PR",
+      "distinction": "GSEB SSC 2025 · M. K. High School · School Rank 3",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "harshit-prajapati-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "Harshit Prajapati",
+      "initials": "HP",
+      "score": "87.17 PR",
+      "distinction": "GSEB SSC 2025 · Sabari Vidyalaya",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "soham-thakkar-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "Soham Thakkar",
+      "initials": "ST",
+      "score": "87.8 PR",
+      "distinction": "GSEB SSC 2025 · Utkarsh Vidyalaya",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "kinna-salat-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "કિન્ના સલાટ",
+      "initials": "કસ",
+      "score": "87.38 PR",
+      "distinction": "GSEB SSC 2025 · Utkarsh Vidyalaya",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "shrey-parekh-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "Shrey Parekh",
+      "initials": "SP",
+      "score": "87.38 PR",
+      "distinction": "GSEB SSC 2025 · Utkarsh Vidyalaya",
+      "accentTone": "bg-brand-indigo text-white"
+    },
+    {
+      "id": "tanvi-valand-2025",
+      "cls": "10",
+      "year": 2025,
+      "name": "Tanvi Valand",
+      "initials": "TV",
+      "score": "80.56 PR",
+      "distinction": "GSEB SSC 2025 · Vidya Mandir",
+      "accentTone": "bg-brand-indigo text-white"
+    }
+  ]
+}
