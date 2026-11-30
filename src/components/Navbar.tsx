@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { WHATSAPP_CONTACT_URL, type PageView } from '../data/academyData';
+import { followInternalLink } from '../lib/followInternalLink';
 import { BrandLogo } from './BrandLogo';
 import { EASE_OUT_EXPO, ScrollProgressBar } from './MotionPrimitives';
 
@@ -40,41 +41,48 @@ export function Navbar({
   const navItems: Array<{
     id: string;
     label: string;
+    href: string;
     isActive: boolean;
     onClick: () => void;
   }> = [
     {
       id: 'programs',
+      href: '/#programs',
       label: 'Programs',
       isActive: activePage === 'home' && activeSection === 'programs',
       onClick: () => handleSectionClick('programs'),
     },
     {
       id: 'learning-lab',
+      href: '/#learning-lab',
       label: 'Learning Lab',
       isActive: activePage === 'home' && activeSection === 'learning-lab',
       onClick: () => handleSectionClick('learning-lab'),
     },
     {
       id: 'faculties',
+      href: '/#faculties',
       label: 'Faculties',
       isActive: activePage === 'home' && activeSection === 'faculties',
       onClick: () => handleSectionClick('faculties'),
     },
     {
       id: 'results',
+      href: '/#results',
       label: 'Results',
       isActive: activePage === 'home' && activeSection === 'results',
       onClick: () => handleSectionClick('results'),
     },
     {
       id: 'about',
+      href: '/about',
       label: 'About',
       isActive: activePage === 'about',
       onClick: () => handlePageClick('about'),
     },
     {
       id: 'contact',
+      href: '/contact',
       label: 'Contact',
       isActive: activePage === 'contact',
       onClick: () => handlePageClick('contact'),
@@ -85,17 +93,17 @@ export function Navbar({
     <header className="sticky top-0 z-40 h-[72px] bg-white/90 backdrop-blur-md border-b border-brand-border/90">
       <div className="max-w-7xl mx-auto h-full px-6 lg:px-8 flex items-center justify-between gap-8">
         {/* Zone 1: Official Akshar Academy Brand Logo */}
-        <motion.button
-          type="button"
+        <motion.a
+          href="/"
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           transition={{ duration: 0.15 }}
-          onClick={() => handlePageClick('home')}
+          onClick={event => followInternalLink(event, () => handlePageClick('home'))}
           aria-label="Akshar Academy Home"
           className="inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo rounded-md"
         >
           <BrandLogo size="md" />
-        </motion.button>
+        </motion.a>
 
         {/* Zone 2: Primary Navigation */}
         <nav
@@ -103,10 +111,10 @@ export function Navbar({
           className="hidden lg:flex items-center gap-5"
         >
           {navItems.map((item) => (
-            <button
+            <a
               key={item.id}
-              type="button"
-              onClick={item.onClick}
+              href={item.href}
+              onClick={event => followInternalLink(event, item.onClick)}
               className={`relative h-[72px] inline-flex items-center text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo rounded-sm ${
                 item.isActive
                   ? 'text-brand-indigo font-semibold'
@@ -122,7 +130,7 @@ export function Navbar({
                   className="absolute left-0 right-0 bottom-0 h-[2px] bg-brand-red"
                 />
               )}
-            </button>
+            </a>
           ))}
         </nav>
 
@@ -185,10 +193,10 @@ export function Navbar({
           >
             <div className="flex flex-col gap-1">
               {navItems.map((item) => (
-                <button
+                <a
                   key={item.id}
-                  type="button"
-                  onClick={item.onClick}
+                  href={item.href}
+                  onClick={event => followInternalLink(event, item.onClick)}
                   className={`w-full text-left px-3 py-3 text-sm font-medium rounded-lg transition-colors ${
                     item.isActive
                       ? 'bg-brand-indigo-soft text-brand-indigo font-semibold'
@@ -196,7 +204,7 @@ export function Navbar({
                   }`}
                 >
                   {item.label}
-                </button>
+                </a>
               ))}
               <button
                 type="button"

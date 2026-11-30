@@ -19,7 +19,7 @@ test('cPanel archive boots with the CommonJS Passenger entry point and productio
     assert.ok(!entries.some(path => path === '.env.local' || path.startsWith('node_modules/') || path === 'data/content.json'));
     execFileSync('unzip',['-q',archive,'-d',directory]);
     const password = 'test-only-package-password';
-    const origin = 'https://aksharacademy.mirayatech.in';
+    const origin = 'https://akshar-academy.in';
     child = spawn(process.execPath,[join(directory,'app.js')],{
       cwd:tmpdir(),
       env:{...process.env,SMTP_USER:'',SMTP_PASS:'',MAIL_FROM:'',ENQUIRY_EMAIL:'',ENQUIRIES_FILE:'',NODE_ENV:'production',PORT:'0',ADMIN_PASSWORD:password,APP_ORIGIN:origin,CONTENT_FILE:join(directory,'private/content.json'),UPLOAD_DIR:join(directory,'private/uploads')},
@@ -32,7 +32,17 @@ test('cPanel archive boots with the CommonJS Passenger entry point and productio
       child.once('exit',code => {clearTimeout(timeout); reject(new Error(`Package exited ${code}: ${errors}`));});
       child.stdout.on('data',chunk => {const match = String(chunk).match(/port (\d+)/); if (match) {clearTimeout(timeout); accept(`http://127.0.0.1:${match[1]}`);}});
     });
-    assert.equal((await fetch(base+'/admin')).status,200);
+    const admin = await fetch(base + '/admin');
+    assert.equal(admin.status, 200);
+    assert.equal(admin.headers.get('x-robots-tag'), 'noindex');
+    assert.match(await admin.text(), /<meta name="robots" content="noindex">/);
+    const about = await fetch(base + '/about');
+    assert.equal(about.status, 200);
+    assert.match(await about.text(), /<link rel="canonical" href="https:\/\/akshar-academy\.in\/about">/);
+    const sitemap = await fetch(base + '/sitemap.xml');
+    assert.match(sitemap.headers.get('content-type'), /application\/xml/);
+    assert.match(await sitemap.text(), /<loc>https:\/\/akshar-academy\.in\/contact<\/loc>/);
+    assert.equal((await fetch(base + '/unknown-page')).status, 404);
     const response = await fetch(base+'/api/login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({password})});
     assert.equal(response.status,200);
     assert.match(response.headers.get('set-cookie'),/; Secure/);
@@ -43,7 +53,7 @@ test('cPanel archive boots with the CommonJS Passenger entry point and productio
     assert.equal(published.status,200);
     assert.equal(JSON.parse(await readFile(join(directory,'private/content.json'),'utf8')).announcement.text,snapshot.content.announcement.text);
 
-    const enquiry = {submissionId:randomUUID(),name:'Packaged Parent',phone:'9016546909',email:'',selectedClass:'Class 8',demoSlot:'Weekday Evening · 4:30 PM',message:'Production archive check'};
+    const enquiry = {submissionId:randomUUID(),name:'Packaged Parent',phone:'9016546909',email:'',selectedClass:'Class 8',demoSlot:'2:30 PM to 4:30 PM',message:'Production archive check'};
     const submitted = await fetch(base+'/api/enquiries',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(enquiry)});
     assert.equal(submitted.status,201);
     const inbox = await (await fetch(base+'/api/enquiries',{headers:{Cookie:cookie}})).json();

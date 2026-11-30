@@ -9,6 +9,7 @@ import { FacultyModal, SyllabusModal } from './components/Modals';
 import { EASE_OUT_EXPO } from './components/MotionPrimitives';
 import { AdminPanel } from './components/AdminPanel';
 import { api, defaultContent, type ContentResponse } from './data/content';
+import { publicPages, siteOrigin, socialImage } from './data/siteSeo';
 import { Navbar } from './components/Navbar';
 import {
   PROGRAMS,
@@ -29,6 +30,38 @@ export default function App() {
   const [isAdmin, setIsAdmin] = useState(/^\/admin\/?$/.test(window.location.pathname));
   const [activePage, setActivePage] = useState<PageView>(() => pageFromPath(window.location.pathname));
   useEffect(() => {
+    const { title, description, path } = publicPages[activePage];
+    document.title = isAdmin ? 'Academy Admin | Akshar Academy' : title;
+    for (const [attribute, key, value] of [
+      ['name', 'description', isAdmin ? 'Academy administration.' : description],
+      ['name', 'robots', isAdmin ? 'noindex' : ''],
+      ['property', 'og:title', isAdmin ? '' : title],
+      ['property', 'og:description', isAdmin ? '' : description],
+      ['property', 'og:url', isAdmin ? '' : siteOrigin + path],
+      ['property', 'og:type', isAdmin ? '' : 'website'],
+      ['property', 'og:image', isAdmin ? '' : socialImage],
+      ['name', 'twitter:card', isAdmin ? '' : 'summary_large_image'],
+    ]) {
+      const existing = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
+      if (!value) {
+        existing?.remove();
+        continue;
+      }
+      const meta = existing ?? document.createElement('meta');
+      meta.setAttribute(attribute, key);
+      meta.content = value;
+      if (!existing) document.head.append(meta);
+    }
+    const existing = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (isAdmin) existing?.remove();
+    else {
+      const canonical = existing ?? document.createElement('link');
+      canonical.rel = 'canonical';
+      canonical.href = siteOrigin + path;
+      if (!existing) document.head.append(canonical);
+    }
+  }, [activePage, isAdmin]);
+  useEffect(() => {
     const updateRoute = () => {
       setIsAdmin(/^\/admin\/?$/.test(window.location.pathname));
       setActivePage(pageFromPath(window.location.pathname));
@@ -44,7 +77,7 @@ export default function App() {
     window.addEventListener('focus', refresh);
     return () => {mounted = false; window.clearInterval(interval); window.removeEventListener('focus', refresh);};
   }, []);
-  const pendingSection = useRef<string | null>(null);
+  const pendingSection = useRef<string | null>(window.location.hash.slice(1) || null);
   const [homeElement, setHomeElement] = useState<HTMLDivElement | null>(null);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [selectedProgram, setSelectedProgram] = useState<ProgramItem | null>(
@@ -60,7 +93,7 @@ export default function App() {
 
   const navigatePage = useCallback((page: PageView) => {
     const targetPath = page === 'home' ? '/' : `/${page}`;
-    if (window.location.pathname !== targetPath) window.history.pushState({}, '', targetPath);
+    if (window.location.pathname !== targetPath || window.location.hash) window.history.pushState({}, '', targetPath);
     setIsAdmin(false);
     pendingSection.current = null;
     setActivePage(page);
@@ -71,7 +104,8 @@ export default function App() {
   }, []);
 
   const navigateSection = useCallback((sectionId: string) => {
-    if (window.location.pathname !== '/') window.history.pushState({}, '', '/');
+    const targetPath = `/#${sectionId}`;
+    if (window.location.pathname + window.location.hash !== targetPath) window.history.pushState({}, '', targetPath);
     setIsAdmin(false);
     setActivePage('home');
     setActiveSection(sectionId);

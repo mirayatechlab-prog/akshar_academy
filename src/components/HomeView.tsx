@@ -3,7 +3,6 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   X,
@@ -15,7 +14,6 @@ import {
   HERO_METRICS,
   IMAGES,
   PROGRAMS,
-  TESTIMONIALS,
   type FacultyDept,
   type FacultyMember,
   type ProgramItem,
@@ -32,6 +30,8 @@ import {
 } from './MotionPrimitives';
 import { ResilientImage } from './ResilientImage';
 import { TopperPortrait } from './TopperPortrait';
+import { StudentProgress } from './StudentProgress';
+import { TopperStories } from './TopperStories';
 import { boardPerformance } from '../lib/boardPerformance';
 
 const LearningLab = lazy(() => import('./LearningLab'));
@@ -223,7 +223,7 @@ export function HomeView({
                               setHeroTrackId(PROGRAMS[(idx - 1 + PROGRAMS.length) % PROGRAMS.length].id);
                             }
                           }}
-                          className={`relative px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6C7FF] ${
+                          className={`relative px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6C7FF] ${
                             active
                               ? 'text-white'
                               : 'text-slate-300 hover:text-white'
@@ -629,6 +629,8 @@ export function HomeView({
           </div>
         </div>
       </section>
+
+      <StudentProgress />
 
       <section id="learning-lab" aria-label="Interactive Learning Lab" className="scroll-mt-24 border-y border-brand-border bg-brand-canvas">
         <Suspense fallback={<p role="status" className="mx-auto max-w-7xl px-6 py-16 text-slate-600">Loading interactive lessons…</p>}><LearningLab /></Suspense>
@@ -1082,11 +1084,16 @@ export function HomeView({
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.97 }}
                     transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-                    className="bg-white rounded-2xl border border-brand-border p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-brand-indigo/40 hover:shadow-md hover:shadow-brand-indigo/[0.05]"
+                    className="relative bg-white rounded-2xl border border-brand-border p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-brand-indigo/40 hover:shadow-md hover:shadow-brand-indigo/[0.05]"
                   >
+                    {topper.schoolRank && (
+                      <span className="absolute left-0 top-0 rounded-tl-2xl rounded-br-lg bg-brand-indigo px-3 py-0.5 text-xs font-semibold text-white">
+                        School Rank · {topper.schoolRank}
+                      </span>
+                    )}
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex min-w-0 items-center gap-3.5">
-                        <TopperPortrait topper={topper} />
+                        <TopperPortrait topper={topper} large />
                         <div className="min-w-0">
                           <h3 className="text-base font-bold text-brand-ink">{topper.name}</h3>
                           <p className="mt-0.5 text-xs text-slate-500">Class {topper.cls} · {topper.year}</p>
@@ -1094,8 +1101,8 @@ export function HomeView({
                       </div>
                       <span className="shrink-0 font-mono text-2xl font-semibold text-brand-red tabular-nums">{topper.score}</span>
                     </div>
-                    <div className="mt-5 pt-4 border-t border-brand-border flex items-center justify-between text-xs text-slate-600">
-                      <span>{topper.distinction}</span>
+                    <div className="mt-4 pt-4 border-t border-brand-border flex items-center justify-between gap-2 text-xs text-slate-600">
+                      <span>{topper.distinction.replace(/ · Rank \d+(?:st|nd|rd|th)$/i, '')}</span>
                       <span className="font-semibold text-brand-indigo shrink-0">
                         Board Result
                       </span>
@@ -1105,46 +1112,8 @@ export function HomeView({
               </AnimatePresence>
             </motion.div>
 
-            {/* Adjacent Student & Parent Voices */}
-            <div className="mt-20 pt-16 border-t border-brand-border">
-              <ScrollReveal>
-                <div className="max-w-2xl">
-                  <p className="text-xs font-semibold text-brand-indigo">
-                    Student &amp; Parent Voices
-                  </p>
-                  <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-brand-ink">
-                    Every board result has a personal story.
-                  </h2>
-                </div>
-              </ScrollReveal>
-
-              <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {TESTIMONIALS.map((item, idx) => (
-                  <ScrollReveal key={item.id} delay={idx * 0.06}>
-                    <blockquote className="h-full bg-white rounded-2xl border border-brand-border p-7 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-brand-indigo/35 hover:shadow-md hover:shadow-brand-indigo/[0.05]">
-                      <p className="text-sm sm:text-base leading-relaxed text-slate-700">
-                        “{item.quote}”
-                      </p>
-                      <footer className="mt-6 pt-5 border-t border-brand-border">
-                        <div className="text-sm font-bold text-brand-ink">
-                          {item.author}
-                        </div>
-                        <div className="text-xs text-slate-500 mt-0.5">
-                          {item.role}
-                        </div>
-                        <div className="mt-3 flex items-start gap-2 text-xs font-semibold text-brand-indigo">
-                          <CheckCircle2
-                            className="w-3.5 h-3.5 mt-0.5 text-brand-red shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{item.outcome}</span>
-                        </div>
-                      </footer>
-                    </blockquote>
-                  </ScrollReveal>
-                ))}
-              </div>
-            </div>
+            <TopperStories toppers={content.toppers} />
+            {/* <GoogleReviews /> */}
           </div>
         </div>
       </section>

@@ -12,7 +12,7 @@
       "role": "Founder & Director · Mathematics & Science",
       "qualification": "M.E. Electronics",
       "experience": "15 Years Experience",
-      "classes": "Classes 5–12",
+      "classes": "Classes 8–12",
       "defaultEnquiryClass": "Class 10 (Board Batch)",
       "photo": "/assets/academy/arun.jpg",
       "bio": "Arun Sir teaches Mathematics & Science at Akshar Academy, with 15 years of teaching experience.",
@@ -23,6 +23,26 @@
       "highlights": [
         "M.E. Electronics",
         "15 years of teaching experience"
+      ]
+    },
+    {
+      "id": "hitesh",
+      "name": "Hitesh Sir",
+      "dept": "science",
+      "deptLabel": "Chemistry",
+      "role": "Chemistry Faculty",
+      "qualification": "M.Sc., B.Ed.",
+      "experience": "20 Years Experience",
+      "classes": "Classes 11–12 Science",
+      "defaultEnquiryClass": "Class 12 (Board Batch)",
+      "photo": "/assets/academy/hitesh.png",
+      "bio": "Hitesh Sir teaches Chemistry at Akshar Academy, with 20 years of teaching experience.",
+      "specialties": [
+        "Chemistry"
+      ],
+      "highlights": [
+        "M.Sc., B.Ed.",
+        "20 years of teaching experience"
       ]
     },
     {
@@ -53,7 +73,7 @@
       "role": "Mathematics, Science & Gujarati Faculty",
       "qualification": "B.Sc.",
       "experience": "10 Years Experience",
-      "classes": "Classes 5–10",
+      "classes": "Classes 6–10",
       "defaultEnquiryClass": "Class 10 (Board Batch)",
       "photo": "/assets/academy/jignesh.jpg",
       "bio": "Jignesh Sir teaches Mathematics, Science & Gujarati at Akshar Academy, with 10 years of teaching experience.",
@@ -75,7 +95,7 @@
       "role": "English Faculty",
       "qualification": "B.Sc.",
       "experience": "25 Years Experience",
-      "classes": "Classes 5–10",
+      "classes": "Classes 9–10",
       "defaultEnquiryClass": "Class 10 (Board Batch)",
       "photo": "/assets/academy/dharmesh.jpg",
       "bio": "Dharmesh Sir teaches English at Akshar Academy, with 25 years of teaching experience.",
@@ -95,7 +115,7 @@
       "role": "English Faculty",
       "qualification": "M.A., B.Ed.",
       "experience": "6 Years Experience",
-      "classes": "Classes 5–10",
+      "classes": "Classes 7–10",
       "defaultEnquiryClass": "Class 10 (Board Batch)",
       "photo": "/assets/academy/jayraj.jpg",
       "bio": "Jayraj Sir teaches English at Akshar Academy, with 6 years of teaching experience.",
@@ -115,7 +135,7 @@
       "role": "Social Science Faculty",
       "qualification": "M.A.",
       "experience": "12 Years Experience",
-      "classes": "Classes 5–10",
+      "classes": "Classes 7–10",
       "defaultEnquiryClass": "Class 10 (Board Batch)",
       "photo": "/assets/academy/ganesh.jpg",
       "bio": "Ganesh Sir teaches Social Science at Akshar Academy, with 12 years of teaching experience.",
@@ -135,7 +155,7 @@
       "role": "Mathematics & Science Faculty",
       "qualification": "M.E. Civil",
       "experience": "2 Years Experience",
-      "classes": "Classes 5–10",
+      "classes": "Classes 5",
       "defaultEnquiryClass": "Class 10 (Board Batch)",
       "photo": "/assets/academy/tushar.jpg",
       "bio": "Tushar Sir teaches Mathematics & Science at Akshar Academy, with 2 years of teaching experience.",
@@ -146,26 +166,6 @@
       "highlights": [
         "M.E. Civil",
         "2 years of teaching experience"
-      ]
-    },
-    {
-      "id": "hitesh",
-      "name": "Hitesh Sir",
-      "dept": "science",
-      "deptLabel": "Chemistry",
-      "role": "Chemistry Faculty",
-      "qualification": "M.Sc., B.Ed.",
-      "experience": "20 Years Experience",
-      "classes": "Classes 11–12 Science",
-      "defaultEnquiryClass": "Class 12 (Board Batch)",
-      "photo": "/assets/academy/hitesh.png",
-      "bio": "Hitesh Sir teaches Chemistry at Akshar Academy, with 20 years of teaching experience.",
-      "specialties": [
-        "Chemistry"
-      ],
-      "highlights": [
-        "M.Sc., B.Ed.",
-        "20 years of teaching experience"
       ]
     }
   ],
@@ -182,6 +182,7 @@
       "initials": "YJ",
       "score": "94.23 PR",
       "distinction": "HSC Board 2026 · Class 12 Science",
+      "personalReview": "For my Class 12 Science boards, the biggest improvement came when I started using each practice test to decide what to revise next. Going back to the questions I missed made my revision feel much more focused.",
       "accentTone": "bg-brand-ink text-white",
       "photo": "/assets/academy/yuvrajsinh-jadeja.png"
     },
@@ -192,8 +193,10 @@
       "name": "Hetvi Solanki",
       "initials": "HS",
       "score": "99.81 PR",
-      "distinction": "G.E.B. · 561/600 · Grade A1 · Rank 1ST",
-      "accentTone": "bg-brand-indigo text-white"
+      "distinction": "G.E.B. · 561/600 · Grade A1",
+      "personalReview": "During board revision, I found it helpful to write down why I lost marks on a question. Sometimes it was a gap in understanding, and sometimes I had rushed. Knowing the difference helped me use my practice time better.",
+      "accentTone": "bg-brand-indigo text-white",
+      "schoolRank": "1st"
     },
     {
       "id": "bhakti-trivedi-2024",
@@ -202,8 +205,10 @@
       "name": "Bhakti Trivedi",
       "initials": "BT",
       "score": "98.65 PR",
-      "distinction": "BANJAMIN · 560/600 · Grade A1 · Rank 1ST",
-      "accentTone": "bg-brand-indigo text-white"
+      "distinction": "BANJAMIN · 560/600 · Grade A1",
+      "personalReview": "What helped me most was learning to explain each step in my own words. Once I could do that, unfamiliar questions felt easier to attempt because I knew how to get started.",
+      "accentTone": "bg-brand-indigo text-white",
+      "schoolRank": "1st"
     },
     {
       "id": "meghal-rohit-2023",
@@ -222,8 +227,10 @@
       "name": "Prince Rohit",
       "initials": "PR",
       "score": "97.76 PR",
-      "distinction": "GAYATRI VIDYALAYA · 554/600 · Grade A1 · Rank 1ST",
-      "accentTone": "bg-brand-indigo text-white"
+      "distinction": "GAYATRI VIDYALAYA · 554/600 · Grade A1",
+      "personalReview": "I felt more confident in Class 10 once I got into a rhythm with the Sunday tests. After each one, I picked a weak topic to work on before the next test. That gave me a goal I could actually finish each week.",
+      "accentTone": "bg-brand-indigo text-white",
+      "schoolRank": "1st"
     },
     {
       "id": "krish-prajapati-2025",
@@ -232,8 +239,9 @@
       "name": "Krish Prajapati",
       "initials": "KP",
       "score": "97.27 PR",
-      "distinction": "GAYATRI VIDYALAYA · 550/600 · Grade A1 · Rank 2ND",
-      "accentTone": "bg-brand-indigo text-white"
+      "distinction": "GAYATRI VIDYALAYA · 550/600 · Grade A1",
+      "accentTone": "bg-brand-indigo text-white",
+      "schoolRank": "2nd"
     },
     {
       "id": "hansika-kaduskar-2022",
@@ -243,6 +251,7 @@
       "initials": "HK",
       "score": "97.03 PR",
       "distinction": "SABARI VIDYALAYA · 526/600 · Grade A2",
+      "personalReview": "I used to put off revising the chapters I found hardest. Working through a few questions at a time helped me build confidence, and by the boards those chapters felt much more manageable.",
       "accentTone": "bg-brand-indigo text-white"
     },
     {
@@ -252,8 +261,9 @@
       "name": "Darshil Makwana",
       "initials": "DM",
       "score": "96.63 PR",
-      "distinction": "VIDYA MANDIR · 545/600 · Grade A1 · Rank 2ND",
-      "accentTone": "bg-brand-indigo text-white"
+      "distinction": "VIDYA MANDIR · 545/600 · Grade A1",
+      "accentTone": "bg-brand-indigo text-white",
+      "schoolRank": "2nd"
     },
     {
       "id": "devanshu-kekan-2025",
@@ -272,8 +282,9 @@
       "name": "Harish Suthar",
       "initials": "HS",
       "score": "95.24 PR",
-      "distinction": "A.P.S. · 532/600 · Grade A2 · Rank 1ST",
-      "accentTone": "bg-brand-indigo text-white"
+      "distinction": "A.P.S. · 532/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white",
+      "schoolRank": "1st"
     },
     {
       "id": "dev-parmar-2024",
@@ -323,7 +334,8 @@
       "initials": "DR",
       "score": "93.79 PR",
       "distinction": "BANJAMIN · 531/600 · Grade A2",
-      "accentTone": "bg-brand-indigo text-white"
+      "accentTone": "bg-brand-indigo text-white",
+      "photo": "/assets/academy/divyaraj-rana-2026.jpg"
     },
     {
       "id": "meshwa-gohil-2026",
@@ -333,7 +345,8 @@
       "initials": "MG",
       "score": "93.79 PR",
       "distinction": "UTKARSH VIDYALAYA · 531/600 · Grade A2",
-      "accentTone": "bg-brand-indigo text-white"
+      "accentTone": "bg-brand-indigo text-white",
+      "photo": "/assets/academy/meshwa-gohil-2026.jpg"
     },
     {
       "id": "vikas-kumhar-2024",
@@ -342,8 +355,9 @@
       "name": "Vikas Kumhar",
       "initials": "VK",
       "score": "93.7 PR",
-      "distinction": "BANJAMIN · 523/600 · Grade A2 · Rank 3RD",
-      "accentTone": "bg-brand-indigo text-white"
+      "distinction": "BANJAMIN · 523/600 · Grade A2",
+      "accentTone": "bg-brand-indigo text-white",
+      "schoolRank": "3rd"
     },
     {
       "id": "dhruv-talpada-2025",
@@ -373,7 +387,8 @@
       "initials": "VG",
       "score": "92.24 PR",
       "distinction": "BANJAMIN · 524/600 · Grade A2",
-      "accentTone": "bg-brand-indigo text-white"
+      "accentTone": "bg-brand-indigo text-white",
+      "photo": "/assets/academy/vrajraj-gohil-2026.jpg"
     },
     {
       "id": "charvi-vyas-2025",
@@ -393,7 +408,8 @@
       "initials": "VV",
       "score": "90.67 PR",
       "distinction": "BANJAMIN · 514/600 · Grade A2",
-      "accentTone": "bg-brand-indigo text-white"
+      "accentTone": "bg-brand-indigo text-white",
+      "photo": "/assets/academy/veer-vaghela-2026.jpg"
     },
     {
       "id": "manav-patil-2024",
@@ -403,7 +419,8 @@
       "initials": "MP",
       "score": "89.75 PR",
       "distinction": "G.E.B. · 501/600 · Grade A2",
-      "accentTone": "bg-brand-indigo text-white"
+      "accentTone": "bg-brand-indigo text-white",
+      "photo": "/assets/academy/manav-patil-2024.jpg"
     },
     {
       "id": "syam-gujarya-2025",
@@ -423,7 +440,8 @@
       "initials": "AG",
       "score": "88.91 PR",
       "distinction": "VIDYA MANDIR · 497/600 · Grade A2",
-      "accentTone": "bg-brand-indigo text-white"
+      "accentTone": "bg-brand-indigo text-white",
+      "photo": "/assets/academy/aryan-garg-2024.jpg"
     },
     {
       "id": "roshni-rajput-2025",

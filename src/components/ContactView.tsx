@@ -281,7 +281,7 @@ export function ContactView({ prefillClass, prefillNote }: ContactViewProps) {
                         Office &amp; Counselling Hours
                       </h3>
                       <p className="mt-0.5 text-sm text-slate-600">
-                        Monday – Saturday · 9:00 AM – 7:00 PM
+                        Monday – Saturday · 9:00 AM – 9:00 PM
                       </p>
                     </div>
                   </div>
@@ -414,7 +414,7 @@ export function ContactView({ prefillClass, prefillNote }: ContactViewProps) {
                         <span className="block text-xs text-slate-500">
                           Preferred Demo Slot
                         </span>
-                        <span className="mt-1 block font-semibold text-brand-ink">
+                        <span className="mt-1 block font-semibold text-brand-ink text-center">
                           {receipt.demoSlot}
                         </span>
                       </div>

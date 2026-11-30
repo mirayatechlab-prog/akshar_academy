@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { EnquiryInbox } from './EnquiryInbox';
 import { PhotoField } from './PhotoField';
+import { TopperReviewDraft } from './TopperReviewDraft';
 import { TopperPortrait, TOPPER_PORTRAIT_FRAMES } from './TopperPortrait';
 import { ResilientImage } from './ResilientImage';
 import { api, uploadImage, type AcademyContent, type ContentResponse } from '../data/content';
@@ -28,6 +29,8 @@ const topperFields: Field[] = [
   {key:'photo',label:'Photo',optional:true},
   {key:'name',label:'Student name'}, {key:'cls',label:'Class',options:['10','12']}, {key:'year',label:'Year',type:'number'},
   {key:'initials',label:'Initials'}, {key:'score',label:'Score (e.g. 94.23 PR or 93.5%)'}, {key:'distinction',label:'Distinction'},
+  {key:'schoolRank',label:'School rank (e.g. 1st)',optional:true},
+  {key:'personalReview',label:'Student’s personal review (approved for publication)',multiline:true,optional:true},
   {key:'accentTone',label:'Card colour',options:['bg-brand-indigo text-white','bg-brand-ink text-white','bg-brand-red text-white','bg-brand-indigo-dark text-white']},
 ];
 const inputClass = 'w-full rounded-lg border border-brand-border px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo';
@@ -155,6 +158,7 @@ export function AdminPanel({onPublished}: {onPublished: (content: AcademyContent
           : field.multiline ? <textarea className={`${inputClass} mt-2`} required={!field.optional} rows={3} maxLength={2000} value={editor.draft[field.key]} onChange={e => setEditor({...editor,draft:{...editor.draft,[field.key]:e.target.value}})} />
           : <input className={`${inputClass} mt-2`} type={field.type || 'text'} required={!field.optional} maxLength={2000} step={field.key === 'passRate' ? 'any' : undefined} min={field.key === 'year' ? 2000 : field.key === 'passRate' ? 0 : undefined} max={field.key === 'year' ? 2200 : field.key === 'passRate' ? 100 : undefined} value={editor.draft[field.key]} onChange={e => setEditor({...editor,draft:{...editor.draft,[field.key]:e.target.value}})} />}
         </label>)}</fieldset>
+        {kind === 'toppers' && <TopperReviewDraft key={editor.index ?? 'new'} />}
         <PhotoField preview={kind === 'toppers' && editor.index !== null && !editor.photoTouched && rows[editor.index].photo === undefined && TOPPER_PORTRAIT_FRAMES[(rows[editor.index] as BoardTopper).id] ? <TopperPortrait topper={rows[editor.index] as BoardTopper} /> : undefined} value={editor.draft.photo || ''} disabled={busy} uploading={uploading} onChange={photo => setEditor({...editor,draft:{...editor.draft,photo},photoTouched:true})} onUpload={uploadPhoto} />
         <div className="mt-5 flex gap-3"><button className={buttonClass} disabled={busy}>Save and publish</button><button type="button" disabled={busy} className="px-4 py-2 text-sm" onClick={() => setEditor(null)}>Cancel</button></div>
       </form>}

@@ -59,6 +59,8 @@ export interface BoardTopper {
   initials: string;
   score: string;
   distinction: string;
+  personalReview?: string;
+  schoolRank?: string;
   accentTone: string;
 }
 
@@ -100,7 +102,7 @@ export const IMAGES = {
 
 export const COURSE_OFFERINGS = [
   {classes: '5th to 12th Science', medium: 'English Medium', boards: 'GSEB & CBSE'},
-  {classes: '7th to 10th', medium: 'Gujarati Medium', boards: 'GSEB'},
+  {classes: '5th to 10th', medium: 'Gujarati Medium', boards: 'GSEB'},
 ];
 
 export const HERO_METRICS = [
@@ -160,7 +162,7 @@ export const PROGRAMS: ProgramItem[] = [
     summary:
       'English-medium coaching for Classes 5–8 (GSEB & CBSE) and Gujarati-medium coaching for Classes 7–8 (GSEB), with strong foundations in Mathematics, Science, and English.',
     schedule: 'Mon–Fri · 2 hrs / day',
-    batchCap: 'Max 16 students',
+    batchCap: 'Max 24 students',
     assessmentCadence: 'Weekly Concept Checks',
     subjects: ['Mathematics', 'General Science', 'English Grammar & Writing'],
     syllabusDesc:
@@ -186,7 +188,7 @@ export const PROGRAMS: ProgramItem[] = [
     summary:
       'English-medium coaching for GSEB & CBSE and Gujarati-medium coaching for GSEB, with structured revision, board-aligned problem solving, and timed mock exams for Classes 9–10.',
     schedule: 'Mon–Sat · 2.5 hrs / day',
-    batchCap: 'Max 18 students',
+    batchCap: 'Max 24 students',
     assessmentCadence: 'Bi-Weekly Timed Papers',
     subjects: ['Mathematics', 'Physics & Chemistry', 'Biology', 'English'],
     syllabusDesc:
@@ -212,7 +214,7 @@ export const PROGRAMS: ProgramItem[] = [
     summary:
       'English-medium Science coaching for Classes 11–12 under GSEB & CBSE, with conceptual teaching, numerical problem-solving workshops, and Board, GUJCET, JEE and NEET preparation.',
     schedule: 'Mon–Sat · 3 hrs / day',
-    batchCap: 'Max 18 students',
+    batchCap: 'Max 24 students',
     assessmentCadence: 'Pre-Board Test Series',
     subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
     syllabusDesc:

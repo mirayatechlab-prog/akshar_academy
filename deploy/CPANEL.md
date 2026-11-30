@@ -1,16 +1,16 @@
 # Deploy Akshar Academy to cPanel
 
-Target: https://aksharacademy.mirayatech.in
+Target: https://akshar-academy.in
 
 This deployment requires Node.js hosting (Setup Node.js App, Application Manager, or an equivalent supported Node.js service), HTTPS, persistent storage, and **one Node.js app process**. Uploading the frontend alone will not provide the admin panel or image uploads.
 
-## 1. Create the subdomain and enable HTTPS
+## 1. Create the domain and enable HTTPS
 
-In cPanel → Domains → Create A New Domain, enter `aksharacademy.mirayatech.in`. Disable sharing the main domain's document root. Give this subdomain its own document root, such as `public_html/aksharacademy`.
+In cPanel → Domains → Create A New Domain, enter `akshar-academy.in`. Disable sharing the main domain's document root. Give this domain its own document root, such as `public_html/aksharacademy`.
 
-Ensure the `aksharacademy` DNS record points to the cPanel hosting server. If the domain's DNS is managed elsewhere, update the record at that provider; use the server IP shown by your hosting provider. Leave other domain records unchanged.
+Ensure the apex DNS record for `akshar-academy.in` points to the cPanel hosting server. If the domain's DNS is managed elsewhere, update the record at that provider; use the server IP shown by your hosting provider. Leave other domain records unchanged.
 
-Issue an SSL certificate using your host's AutoSSL interface (SSL/TLS Status, or SSL/TLS Certificates → Wizard in newer cPanel interfaces), then enable Force HTTPS Redirect for this subdomain. Verify HTTPS works before testing login; production admin cookies require it.
+Issue an SSL certificate using your host's AutoSSL interface (SSL/TLS Status, or SSL/TLS Certificates → Wizard in newer cPanel interfaces), then enable Force HTTPS Redirect for this domain. Verify HTTPS works before testing login; production admin cookies require it.
 
 ## 2. Upload the production package
 
@@ -20,7 +20,7 @@ Build locally:
 npm run package:cpanel
 ```
 
-Upload `release/aksharacademy-cpanel.zip` through File Manager to `/home/CPANEL_USERNAME/akshar-academy` and extract **there**. Substitute your actual cPanel username throughout this guide. Keep this application directory outside `public_html` and outside the subdomain's public document root.
+Upload `release/aksharacademy-cpanel.zip` through File Manager to `/home/CPANEL_USERNAME/akshar-academy` and extract **there**. Substitute your actual cPanel username throughout this guide. Keep this application directory outside `public_html` and outside the domain's public document root.
 
 The archive includes the built frontend, Node server, initial content, and a Passenger-compatible `app.js` startup file. It contains no local passwords, `node_modules`, saved content, or uploaded photos. The SMTP library is bundled under `server/vendor/nodemailer`, including its licence, so no production npm install is required. Do not run the source project's build command on this production package; it is already built.
 
@@ -35,7 +35,7 @@ For **Setup Node.js App**, create an application with:
 | Node version | 22.12 or newer, preferably the latest available 22.x or 24.x |
 | Application mode | Production |
 | Application root | `akshar-academy` (relative to the cPanel home directory) |
-| Application URL | `aksharacademy.mirayatech.in`, path `/` |
+| Application URL | `akshar-academy.in`, path `/` |
 | Application startup file | `app.js` |
 
 For **Application Manager**, register the same application root and domain with base URL `/` and production mode. The package deliberately uses the conventional `app.js` CommonJS entry point; it dynamically imports the ESM server. The hosting provider must make Node.js 22.12+ available to Passenger. Host-managed environments can differ, so verify the selected runtime rather than relying on a system-wide default.
@@ -45,7 +45,7 @@ Add these environment variables in the Node app configuration:
 | Variable | Value |
 | --- | --- |
 | `NODE_ENV` | `production` |
-| `APP_ORIGIN` | `https://aksharacademy.mirayatech.in` |
+| `APP_ORIGIN` | `https://akshar-academy.in` |
 | `ADMIN_PASSWORD` | A new unique strong password of at least 12 characters |
 | `CONTENT_FILE` | `/home/CPANEL_USERNAME/akshar-academy-data/content.json` |
 | `UPLOAD_DIR` | `/home/CPANEL_USERNAME/akshar-academy-data/uploads` |
@@ -79,7 +79,7 @@ If mail does not send, ask the host whether outbound TLS connections to `smtp.gm
 
 ## 5. Verify the deployment
 
-- Open `https://aksharacademy.mirayatech.in/` and check that the images and layout load.
+- Open `https://akshar-academy.in/` and check that the images and layout load.
 - Open `/api/content`; it should return JSON rather than HTML.
 - Open `/admin` and sign in with the production password.
 - Publish an announcement and verify it in a private browser window.
@@ -96,7 +96,7 @@ Build a new package locally and replace application files in `akshar-academy`. P
 ## Troubleshooting
 
 - **No Node.js app feature:** ask the hosting provider whether Node.js 22.12+ applications are supported. This Node backend cannot run on PHP/static-only hosting.
-- **Request origin rejected:** ensure `APP_ORIGIN` is exactly `https://aksharacademy.mirayatech.in`, without a trailing slash, then restart.
+- **Request origin rejected:** ensure `APP_ORIGIN` is exactly `https://akshar-academy.in`, without a trailing slash, then restart.
 - **Login repeatedly expires or content differs between requests:** check that only one app process is running.
 - **Permission errors on save/upload:** confirm the content and uploads directories are writable by the app's user.
 - **HTTP 413 on a photo below 5 MB:** ask the host to allow request bodies of at least 5 MB through Apache/Passenger.
