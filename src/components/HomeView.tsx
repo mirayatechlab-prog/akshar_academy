@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  X,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -70,6 +71,16 @@ export function HomeView({
   const [selectedClass, setSelectedClass] = useState<'10' | '12'>('10');
   const [selectedYear, setSelectedYear] = useState<number>(Math.max(0, ...content.results['10'].map(r => r.year))); 
   const [topperFilter, setTopperFilter] = useState<'all' | '10' | '12'>('all');
+  const [lightboxPoster, setLightboxPoster] = useState<{ image: string; title: string } | null>(null);
+
+  useEffect(() => {
+    if (!lightboxPoster) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxPoster(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxPoster]);
 
   const activeHeroTrack =
     PROGRAMS.find((p) => p.id === heroTrackId) ?? PROGRAMS[1];
@@ -180,11 +191,11 @@ export function HomeView({
                   experienced subject specialists in Gujarat.
                 </p>
 
-                <CourseOfferings dark />
+                <CourseOfferings dark compact />
 
                 {/* Interactive Class Track Switcher inside Hero */}
-                <div className="mt-8">
-                  <span className="block text-xs font-medium text-slate-400 mb-2.5">
+                <div className="mt-6">
+                  <span className="block text-xs font-medium text-slate-400 mb-2">
                     Choose a learning track to preview batch structure
                   </span>
                   <div
@@ -192,15 +203,26 @@ export function HomeView({
                     aria-label="Preview learning tracks"
                     className="inline-flex flex-wrap items-center gap-1 p-1 bg-brand-surface border border-white/10 rounded-xl"
                   >
-                    {PROGRAMS.map((track) => {
+                    {PROGRAMS.map((track, idx) => {
                       const active = track.id === activeHeroTrack.id;
                       return (
                         <button
                           key={track.id}
+                          id={`hero-track-tab-${track.id}`}
                           type="button"
                           role="tab"
                           aria-selected={active}
+                          aria-controls="hero-track-panel"
                           onClick={() => setHeroTrackId(track.id)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'ArrowRight') {
+                              e.preventDefault();
+                              setHeroTrackId(PROGRAMS[(idx + 1) % PROGRAMS.length].id);
+                            } else if (e.key === 'ArrowLeft') {
+                              e.preventDefault();
+                              setHeroTrackId(PROGRAMS[(idx - 1 + PROGRAMS.length) % PROGRAMS.length].id);
+                            }
+                          }}
                           className={`relative px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6C7FF] ${
                             active
                               ? 'text-white'
@@ -228,6 +250,9 @@ export function HomeView({
 
                   <AnimatePresence mode="wait">
                     <motion.p
+                      id="hero-track-panel"
+                      role="tabpanel"
+                      aria-labelledby={`hero-track-tab-${activeHeroTrack.id}`}
                       key={activeHeroTrack.id}
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -633,7 +658,7 @@ export function HomeView({
 
               {/* Interactive Department Segmented Control with Gliding Pill Indicator */}
               <div
-                role="tablist"
+                role="group"
                 aria-label="Filter faculty by department"
                 className="inline-flex flex-wrap items-center gap-1 p-1 bg-brand-canvas border border-brand-border rounded-xl self-start lg:self-auto"
               >
@@ -643,8 +668,7 @@ export function HomeView({
                     <button
                       key={filter.id}
                       type="button"
-                      role="tab"
-                      aria-selected={isActive}
+                      aria-pressed={isActive}
                       onClick={() => setFacultyDept(filter.id)}
                       className={`relative px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo ${
                         isActive
@@ -691,19 +715,25 @@ export function HomeView({
                   transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
                   className="group relative flex cursor-pointer flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo focus-visible:ring-offset-4 overflow-hidden rounded-2xl border border-white/10 bg-brand-ink text-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-indigo/15"
                 >
-                  <ResilientImage
-                    src={faculty.photo}
-                    alt={`${faculty.name}, ${faculty.role}`}
-                    className="absolute inset-x-0 top-0 aspect-[4/5] w-full object-cover object-top"
-                  />
-                  <div className="relative mt-[72%] flex flex-1 flex-col bg-gradient-to-t from-brand-ink from-60% via-brand-ink/95 via-80% to-transparent px-5 pb-5 pt-16">
-                    <h3 className="text-2xl font-bold tracking-tight text-white">{faculty.name}</h3>
-                    <p className="mt-2 min-h-10 text-sm font-semibold leading-5 text-[#D6C7FF]">{faculty.deptLabel}</p>
-                    <p className="mt-1 min-h-10 text-sm leading-5 text-slate-200">{faculty.experience} · {faculty.qualification}</p>
-                    <div className="mt-auto pt-5">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/20 pt-4">
-                        <span className="font-mono text-sm text-slate-300">{faculty.classes}</span>
-
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-brand-surface">
+                    <ResilientImage
+                      src={faculty.photo}
+                      alt={`${faculty.name}, ${faculty.role}`}
+                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-ink to-transparent"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col px-5 pb-5 pt-2">
+                    <h3 className="text-xl font-bold tracking-tight text-white">{faculty.name}</h3>
+                    <p className="mt-1.5 text-sm font-semibold leading-snug text-[#D6C7FF]">{faculty.deptLabel}</p>
+                    <p className="mt-1 text-sm leading-snug text-slate-200">{faculty.experience} · {faculty.qualification}</p>
+                    <div className="mt-auto pt-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-3.5">
+                        <span className="font-mono text-xs text-slate-300">{faculty.classes}</span>
+                        <span className="text-xs font-semibold text-[#FF8A84] group-hover:underline">View profile →</span>
                       </div>
                     </div>
                   </div>
@@ -752,10 +782,18 @@ export function HomeView({
                       return (
                         <button
                           key={cls}
+                          id={`results-class-tab-${cls}`}
                           type="button"
                           role="tab"
                           aria-selected={active}
+                          aria-controls="results-class-panel"
                           onClick={() => setSelectedClass(cls)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                              e.preventDefault();
+                              setSelectedClass(cls === '10' ? '12' : '10');
+                            }
+                          }}
                           className={`relative px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                             active
                               ? 'text-white'
@@ -785,7 +823,7 @@ export function HomeView({
             </ScrollReveal>
 
             {/* Interactive Chart + Topper Spotlight Bento */}
-            {activeResult ? <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {activeResult ? <div id="results-class-panel" role="tabpanel" aria-labelledby={`results-class-tab-${selectedClass}`} className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Interactive 5-Year Bar Chart */}
               <div className="lg:col-span-7 bg-brand-surface/85 backdrop-blur-sm border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
                 <div className="flex flex-wrap items-center justify-between gap-4">
@@ -993,7 +1031,7 @@ export function HomeView({
                 </div>
 
                 <div
-                  role="tablist"
+                  role="group"
                   aria-label="Filter board toppers by class"
                   className="inline-flex items-center gap-1 p-1 bg-white border border-brand-border rounded-xl self-start md:self-auto"
                 >
@@ -1003,8 +1041,7 @@ export function HomeView({
                       <button
                         key={filter.id}
                         type="button"
-                        role="tab"
-                        aria-selected={active}
+                        aria-pressed={active}
                         onClick={() => setTopperFilter(filter.id)}
                         className={`relative px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                           active
@@ -1032,7 +1069,6 @@ export function HomeView({
             </ScrollReveal>
 
             {filteredToppers.length === 0 && <p className="mt-10 text-slate-600">No toppers published yet.</p>}
-            {/* <p className="mt-5 text-sm text-slate-600">SSC records come from the academy’s spreadsheet; the HSC Science achievement comes from the supplied result poster. PR means percentile rank, not percentage marks. <a href="/assets/academy/ssc-board-toppers.xlsx" className="font-semibold text-brand-indigo underline" download>Download SSC results</a></p> */}
             <motion.div
               layout
               className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
@@ -1118,8 +1154,63 @@ export function HomeView({
           <h2 id="academy-updates" className="text-3xl font-bold text-brand-ink">Academy updates &amp; achievements</h2>
           <p className="mt-3 text-base text-slate-600">Admissions 2026–27 · Board + GUJCET + JEE + NEET. Contact the academy for current batch availability.</p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[['faculty','Meet the teaching team'],['science','11–12 Science admissions'],['ssc-achievers','SSC board achievers'],['hsc-achiever','HSC Science achievement'],['morning-batch','Morning batch for Classes 7–8']].map(([image,title]) => <a key={image} href={`/assets/academy/${image}.jpg`} target="_blank" rel="noreferrer" className="rounded-xl border border-brand-border p-4 focus-visible:ring-2 focus-visible:ring-brand-indigo"><img src={`/assets/academy/${image}.jpg`} alt={title} loading="lazy" className="h-96 w-full object-contain" /><h3 className="mt-4 text-base font-semibold text-brand-ink">{title}</h3></a>)}
+            {[['faculty','Meet the teaching team'],['science','11–12 Science admissions'],['ssc-achievers','SSC board achievers'],['hsc-achiever','HSC Science achievement'],['morning-batch','Morning batch for Classes 7–8']].map(([image,title]) => (
+              <button
+                key={image}
+                type="button"
+                onClick={() => setLightboxPoster({ image, title })}
+                className="group text-left rounded-xl border border-brand-border bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-indigo/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo"
+              >
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-lg bg-brand-canvas">
+                  <img src={`/assets/academy/${image}.jpg`} alt={title} loading="lazy" className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]" />
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-brand-ink group-hover:text-brand-indigo transition-colors">{title}</h3>
+              </button>
+            ))}
           </div>
+          {lightboxPoster && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={lightboxPoster.title}
+              onClick={() => setLightboxPoster(null)}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-brand-ink/80 backdrop-blur-sm p-4 sm:p-6"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-3xl rounded-2xl bg-white border border-brand-border shadow-2xl overflow-hidden"
+              >
+                <div className="flex items-center justify-between gap-4 border-b border-brand-border px-5 py-3.5">
+                  <h3 className="text-base font-bold text-brand-ink">{lightboxPoster.title}</h3>
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={`/assets/academy/${lightboxPoster.image}.jpg`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-semibold text-brand-indigo hover:text-brand-red px-2.5 py-1.5 rounded-lg hover:bg-brand-indigo-soft transition-colors"
+                    >
+                      Open full size
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxPoster(null)}
+                      aria-label="Close poster preview"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-brand-indigo-soft hover:text-brand-ink transition-colors"
+                    >
+                      <X className="h-5 w-5" />
+                    </button>
+                  </div>
+                </div>
+                <div className="bg-brand-canvas p-4 flex items-center justify-center max-h-[75dvh]">
+                  <img
+                    src={`/assets/academy/${lightboxPoster.image}.jpg`}
+                    alt={lightboxPoster.title}
+                    className="max-h-[70dvh] w-auto object-contain rounded-lg"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
           <video controls preload="none" aria-label="Akshar Academy highlights" className="mx-auto mt-10 max-h-[36rem] w-full rounded-xl bg-brand-ink"><source src="/assets/academy/academy-highlights.mp4" type="video/mp4" />Your browser does not support embedded video. <a href="/assets/academy/academy-highlights.mp4">Download academy video</a>.</video>
         </div>
       </section>

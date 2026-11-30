@@ -100,14 +100,14 @@ export function Navbar({
         {/* Zone 2: Primary Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden xl:flex items-center gap-5"
+          className="hidden lg:flex items-center gap-5"
         >
           {navItems.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={item.onClick}
-              className={`relative py-1 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo rounded-sm ${
+              className={`relative h-[72px] inline-flex items-center text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo rounded-sm ${
                 item.isActive
                   ? 'text-brand-indigo font-semibold'
                   : 'text-slate-600 hover:text-brand-ink'
@@ -119,7 +119,7 @@ export function Navbar({
                   layoutId="nav-active-underline"
                   transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   aria-hidden="true"
-                  className="absolute left-0 right-0 -bottom-[24px] h-[2px] bg-brand-red"
+                  className="absolute left-0 right-0 bottom-0 h-[2px] bg-brand-red"
                 />
               )}
             </button>
@@ -159,7 +159,7 @@ export function Navbar({
             }
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-brand-ink hover:bg-brand-indigo-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-brand-ink hover:bg-brand-indigo-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo"
           >
             {mobileOpen ? (
               <X className="w-5 h-5" />
@@ -181,7 +181,7 @@ export function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
-            className="xl:hidden bg-white border-b border-brand-border px-6 py-4 shadow-xl"
+            className="lg:hidden bg-white border-b border-brand-border px-6 py-4 shadow-xl"
           >
             <div className="flex flex-col gap-1">
               {navItems.map((item) => (

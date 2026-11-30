@@ -5,7 +5,7 @@ interface BrandLogoProps {
 }
 
 const LOGO_SRC =
-  '/assets/aistudio/WhatsApp_Image_2026-11-19_at_12.27.10_PM_450c106b.jpeg';
+  '/assets/aistudio/logo.jpeg';
 
 const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
   sm: 'w-[76px] h-[50px]',

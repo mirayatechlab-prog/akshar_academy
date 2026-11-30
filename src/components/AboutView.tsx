@@ -168,6 +168,7 @@ export function AboutView({ onBookDemo, onNavigateSection }: AboutViewProps) {
             <div
               role="tablist"
               aria-label="Academic mastery steps"
+              aria-orientation="vertical"
               className="lg:col-span-5 flex flex-col gap-3"
             >
               {METHOD_STEPS.map((step, index) => {
@@ -175,10 +176,21 @@ export function AboutView({ onBookDemo, onNavigateSection }: AboutViewProps) {
                 return (
                   <button
                     key={step.number}
+                    id={`about-method-tab-${step.number}`}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
+                    aria-controls={`about-method-panel-${step.number}`}
                     onClick={() => setActiveStepIndex(index)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        setActiveStepIndex((index + 1) % METHOD_STEPS.length);
+                      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        setActiveStepIndex((index - 1 + METHOD_STEPS.length) % METHOD_STEPS.length);
+                      }
+                    }}
                     className={`relative w-full text-left p-5 rounded-2xl border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo ${
                       isActive
                         ? 'text-white border-brand-indigo'
@@ -226,7 +238,12 @@ export function AboutView({ onBookDemo, onNavigateSection }: AboutViewProps) {
               })}
             </div>
 
-            <div className="lg:col-span-7 bg-brand-canvas rounded-2xl border border-brand-border p-8 sm:p-10 flex flex-col justify-between">
+            <div
+              id={`about-method-panel-${currentStep.number}`}
+              role="tabpanel"
+              aria-labelledby={`about-method-tab-${currentStep.number}`}
+              className="lg:col-span-7 bg-brand-canvas rounded-2xl border border-brand-border p-8 sm:p-10 flex flex-col justify-between"
+            >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentStep.number}
