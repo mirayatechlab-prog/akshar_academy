@@ -507,7 +507,7 @@ export function ContactView({ prefillClass, prefillNote }: ContactViewProps) {
                         <span className="block text-xs text-slate-500">
                           Preferred Demo Slot
                         </span>
-                        <span className="mt-1 block font-semibold text-brand-ink text-center">
+                        <span className="mt-1 block font-semibold text-brand-ink">
                           {receipt.demoSlot}
                         </span>
                       </div>

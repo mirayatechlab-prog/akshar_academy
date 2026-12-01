@@ -179,7 +179,7 @@ export function Footer({
 
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
           <span>© 2026 Akshar Academy. All rights reserved.</span>
-          <a href="https://mirayatech.in" className="hover:text-white underline underline-offset-4">Made with ❤️ by Miraya Tech Lab.</a>
+          <a href="https://mirayatech.in" target="_blank" rel="noopener noreferrer" className="hover:text-white underline underline-offset-4">Made with ❤️ by Miraya Tech Lab.</a>
         </div>
       </div>
     </footer>
