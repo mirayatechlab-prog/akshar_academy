@@ -8,5 +8,23 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
+  },
+  "vars": {
+    "RESEND_FROM": "admissions@noreply.akshar-academy.in",
+    "ENQUIRY_EMAIL": "arunkumarpatel2225@gmail.com ",
+    "APP_ORIGIN": "https://akshar-academy.in"
+  },
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    },
+    "traces": {
+      "enabled": false,
+      "head_sampling_rate": 1,
+      "persist": true
+    }
   }
 }
