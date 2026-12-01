@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
@@ -7,6 +7,7 @@ import {
   ChevronRight,
   X,
 } from 'lucide-react';
+import { useModalFocus } from './Modals';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ACADEMY_PILLARS,
@@ -72,15 +73,7 @@ export function HomeView({
   const [selectedYear, setSelectedYear] = useState<number>(Math.max(0, ...content.results['10'].map(r => r.year))); 
   const [topperFilter, setTopperFilter] = useState<'all' | '10' | '12'>('all');
   const [lightboxPoster, setLightboxPoster] = useState<{ image: string; title: string } | null>(null);
-
-  useEffect(() => {
-    if (!lightboxPoster) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxPoster(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxPoster]);
+  const lightboxRef = useModalFocus(Boolean(lightboxPoster), () => setLightboxPoster(null));
 
   const activeHeroTrack =
     PROGRAMS.find((p) => p.id === heroTrackId) ?? PROGRAMS[1];
@@ -1139,11 +1132,13 @@ export function HomeView({
           </div>
           {lightboxPoster && (
             <div
+              ref={lightboxRef}
+              tabIndex={-1}
               role="dialog"
               aria-modal="true"
               aria-label={lightboxPoster.title}
               onClick={() => setLightboxPoster(null)}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-brand-ink/80 backdrop-blur-sm p-4 sm:p-6"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-brand-ink/80 backdrop-blur-sm p-4 sm:p-6 focus:outline-none"
             >
               <div
                 onClick={(e) => e.stopPropagation()}

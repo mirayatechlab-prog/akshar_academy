@@ -87,7 +87,7 @@ export async function createEnquiryStore(file,notifier,{now=Date.now} = {}) {
             });
             let lastError = '';
             try {await notifier.send(current);}
-            catch(error) {lastError=error.code === 'EAUTH' ? 'Gmail authentication failed. Check the App Password in cPanel.' : 'Email could not be sent. Check SMTP settings and hosting mail access.';}
+            catch(error) {lastError=error.code === 'EAUTH' ? 'Email authentication failed. Check your mail API key or SMTP credentials.' : 'Email could not be sent. Check mail settings and hosting network access.';}
             await transact(list => {
               const record=find(list,candidate.id);
               record.notification.status=lastError ? 'failed' : 'sent';

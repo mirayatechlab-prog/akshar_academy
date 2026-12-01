@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import type { FacultyMember, ProgramItem } from '../data/academyData';
 import { ResilientImage } from './ResilientImage';
 
-function useModalFocus(isOpen: boolean, onClose: () => void) {
+export function useModalFocus(isOpen: boolean, onClose: () => void) {
   const dialogRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!isOpen) return;

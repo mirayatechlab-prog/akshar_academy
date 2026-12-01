@@ -24,6 +24,12 @@ export function FloatingBookButton({
     }
 
     const checkScroll = () => {
+      const footerEl = document.querySelector('footer');
+      const footerVisible = footerEl ? footerEl.getBoundingClientRect().top < window.innerHeight - 20 : false;
+      if (footerVisible) {
+        setPastHero(false);
+        return;
+      }
       const heroEl = document.getElementById('hero');
       if (heroEl) {
         const rect = heroEl.getBoundingClientRect();
