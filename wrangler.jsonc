@@ -11,7 +11,7 @@
   },
   "vars": {
     "RESEND_FROM": "admissions@noreply.akshar-academy.in",
-    "ENQUIRY_EMAIL": "arunkumarpatel2225@gmail.com ",
+    "ENQUIRY_EMAIL": "arunkumarpatel2225@gmail.com",
     "APP_ORIGIN": "https://akshar-academy.in"
   },
   "observability": {
