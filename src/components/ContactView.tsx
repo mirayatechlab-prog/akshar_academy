@@ -144,9 +144,8 @@ export function ContactView({ prefillClass, prefillNote }: ContactViewProps) {
     if (name.trim().length < 2 || name.trim().length > 100) {
       nextErrors.name = 'Please enter the student or parent full name.';
     }
-    const digitsOnly = phone.replace(/\D/g, '');
-    if (!/^(?:91)?[6-9]\d{9}$/.test(digitsOnly)) {
-      nextErrors.phone = 'Enter a valid 10-digit mobile number.';
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      nextErrors.phone = 'Enter a 10-digit mobile number starting with 6, 7, 8, or 9.';
     }
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       nextErrors.email = 'Enter a valid email address or leave blank.';
@@ -605,20 +604,27 @@ export function ContactView({ prefillClass, prefillNote }: ContactViewProps) {
                         </label>
                         <input
                           id="enquiry-phone"
-                          maxLength={20}
-                          autoComplete="tel"
-                          inputMode="tel"
+                          maxLength={10}
+                          autoComplete="tel-national"
+                          inputMode="numeric"
                           type="tel"
                           value={phone}
                           onChange={(e) => {
-                            setPhone(e.target.value);
+                            setPhone(e.target.value.replace(/\D/g, '').slice(0, 10));
                             if (errors.phone)
                               setErrors((prev) => ({
                                 ...prev,
                                 phone: undefined,
                               }));
                           }}
-                          placeholder="+91 90165 46909"
+                          onPaste={(e) => {
+                            e.preventDefault();
+                            const digits = e.clipboardData.getData('text').replace(/\D/g, '');
+                            const national = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
+                            setPhone(national.slice(0, 10));
+                            setErrors((prev) => ({...prev, phone: undefined}));
+                          }}
+                          placeholder="9016546909"
                           aria-invalid={Boolean(errors.phone)}
                           className={`w-full px-3.5 py-2.5 text-sm rounded-xl border bg-brand-canvas focus:bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-brand-indigo/25 font-mono tabular-nums ${
                             errors.phone
