@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "enquiries": [
+    {
+      "id": "92d0171a-52e2-4f4c-ab84-90f45a0a5db1",
+      "referenceId": "AK-99191934298C",
+      "name": "Jose J",
+      "phone": "+91 9998925048",
+      "email": "mytestacc2702@gmail.com",
+      "selectedClass": "Class 12 (Board Batch)",
+      "demoSlot": "2:30 PM to 4:30 PM",
+      "message": "Test inquiry",
+      "createdAt": "2026-12-01T18:46:59.710Z",
+      "status": "new",
+      "notification": {
+        "status": "failed",
+        "attempts": 3,
+        "lastAttemptAt": "2026-12-01T18:50:06.650Z",
+        "lastError": "Email authentication failed. Check your mail API key or SMTP credentials."
+      }
+    },
+    {
+      "id": "2376f1db-d1a0-43f9-b3af-e0089e3325c8",
+      "referenceId": "AK-1BFCAAE42643",
+      "name": "Jose J",
+      "phone": "+91 9998925048",
+      "email": "mytestacc2702@gmail.com",
+      "selectedClass": "Class 10 (Board Batch)",
+      "demoSlot": "4:30 PM to 6:30 PM",
+      "message": "Test inquiry",
+      "createdAt": "2026-12-01T18:54:55.748Z",
+      "status": "new",
+      "notification": {
+        "status": "failed",
+        "attempts": 3,
+        "lastAttemptAt": "2026-12-01T18:58:22.481Z",
+        "lastError": "Email authentication failed. Check your mail API key or SMTP credentials."
+      }
+    },
+    {
+      "id": "8febcc90-2a80-4fd7-8687-34254f564bf1",
+      "referenceId": "AK-D782711D4913",
+      "name": "Jose J",
+      "phone": "+91 9998925048",
+      "email": "vinay.patel1415@gmail.com",
+      "selectedClass": "Class 12 (Board Batch)",
+      "demoSlot": "4:30 PM to 6:30 PM",
+      "message": "Test",
+      "createdAt": "2026-12-01T19:02:50.356Z",
+      "status": "new",
+      "notification": {
+        "status": "sent",
+        "attempts": 1,
+        "lastAttemptAt": "2026-12-01T19:02:50.359Z",
+        "lastError": ""
+      }
+    },
+    {
+      "id": "2c644576-a9b1-4b6e-9a41-e043648f3d6b",
+      "referenceId": "AK-8BC219DC05A1",
+      "name": "Jose J",
+      "phone": "+91 9998925048",
+      "email": "vinay.patel1415@gmail.com",
+      "selectedClass": "Class 8",
+      "demoSlot": "4:30 PM to 6:30 PM",
+      "message": "Test",
+      "createdAt": "2026-12-01T19:06:12.033Z",
+      "status": "new",
+      "notification": {
+        "status": "sent",
+        "attempts": 1,
+        "lastAttemptAt": "2026-12-01T19:06:12.036Z",
+        "lastError": ""
+      }
+    }
+  ]
+}

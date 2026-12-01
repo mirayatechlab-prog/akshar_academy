@@ -1,13 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { AboutView } from './components/AboutView';
-import { ContactView } from './components/ContactView';
 import { FloatingBookButton } from './components/FloatingBookButton';
 import { Footer } from './components/Footer';
 import { HomeView } from './components/HomeView';
 import { FacultyModal, SyllabusModal } from './components/Modals';
 import { EASE_OUT_EXPO } from './components/MotionPrimitives';
-import { AdminPanel } from './components/AdminPanel';
 import { api, defaultContent, type ContentResponse } from './data/content';
 import { publicPages, siteOrigin, socialImage } from './data/siteSeo';
 import { Navbar } from './components/Navbar';
@@ -17,6 +14,10 @@ import {
   type PageView,
   type ProgramItem,
 } from './data/academyData';
+
+const AboutView = lazy(() => import('./components/AboutView').then((m) => ({ default: m.AboutView })));
+const ContactView = lazy(() => import('./components/ContactView').then((m) => ({ default: m.ContactView })));
+const AdminPanel = lazy(() => import('./components/AdminPanel').then((m) => ({ default: m.AdminPanel })));
 
 function pageFromPath(pathname: string): PageView {
   if (/^\/about\/?$/.test(pathname)) return 'about';
@@ -166,6 +167,12 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-brand-canvas text-brand-ink">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-indigo focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+        >
+          Skip to main content
+        </a>
         <Navbar
           activePage={activePage}
           activeSection={activeSection}
@@ -175,8 +182,9 @@ export default function App() {
         />
 
         {!isAdmin && contentLoaded && content.announcement.enabled && <aside aria-label="Announcement" className="bg-brand-indigo text-white px-6 py-3 text-center text-sm font-medium break-words">{content.announcement.text}</aside>}
-        <main className="flex-1">
-          {isAdmin ? <AdminPanel onPublished={setContent} /> : <>
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+          <Suspense fallback={<p role="status" className="p-8 text-center text-slate-600">Loading…</p>}>
+            {isAdmin ? <AdminPanel onPublished={setContent} /> : <>
           <AnimatePresence mode="wait" initial={false}>
             {activePage === 'home' && (
               <motion.div
@@ -229,6 +237,7 @@ export default function App() {
             )}
           </AnimatePresence>
           </>}
+          </Suspense>
         </main>
 
         <Footer

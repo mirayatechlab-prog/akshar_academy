@@ -12,7 +12,7 @@ try {
   await mkdir(join(stage,'server'),{recursive:true});
   await mkdir(join(stage,'src/data'),{recursive:true});
   await cp(join(root,'dist'),join(stage,'dist'),{recursive:true});
-  for (const file of ['index.js','content-schema.js','images.js','enquiries.js','enquiry-schema.js','mail.js']) await cp(join(root,'server',file),join(stage,'server',file));
+  for (const file of ['index.js','content-schema.js','images.js','enquiries.js','enquiry-schema.js','mail.js','email-templates.js','turnstile.js']) await cp(join(root,'server',file),join(stage,'server',file));
   await writeFile(join(stage,'server/package.json'),JSON.stringify({type:'module'},null,2)+'\n');
   await cp(join(root,'src/data/defaultContent.json'),join(stage,'src/data/defaultContent.json'));
   await cp(join(root,'src/data/enquiryOptions.json'),join(stage,'src/data/enquiryOptions.json'));

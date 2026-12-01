@@ -13,7 +13,7 @@ export function validateEnquiry(input) {
   if (values.email && !validEmail(values.email)) errors.email = 'Enter a valid email address or leave blank.';
   if (!options.classes.includes(values.selectedClass)) errors.selectedClass = 'Select a valid class.';
   if (!options.demoSlots.includes(values.demoSlot)) errors.demoSlot = 'Select an available demo slot.';
-  if (values.message.length > 2000 || values.message.includes('\0')) errors.message = 'Keep your message under 2,000 characters.';
+  if (values.message.length < 5 || values.message.length > 500 || values.message.includes('\0')) errors.message = 'Enter your school, subjects, or question (5–500 characters).';
   if (input.website) errors.form = 'Unable to submit this enquiry.';
   if (Object.keys(errors).length) throw Object.assign(new Error('Please check the enquiry details.'),{status:400,fields:errors});
   return {...values,submissionId:input.submissionId};

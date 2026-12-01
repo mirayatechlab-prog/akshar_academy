@@ -7,6 +7,7 @@ import { isImageType, saveImage, serveImage } from './images.js';
 import { createEnquiryStore } from './enquiries.js';
 import { createNotifier } from './mail.js';
 import { enquiryStatuses } from './enquiry-schema.js';
+import { createTurnstileVerifier } from './turnstile.js';
 
 const port = Number(process.env.PORT || 3001);
 const password = process.env.ADMIN_PASSWORD;
@@ -17,6 +18,7 @@ const uploadDirectory = resolve(process.env.UPLOAD_DIR || resolve(dirname(dataFi
 const enquiryFile = resolve(process.env.ENQUIRIES_FILE || resolve(dirname(dataFile), 'enquiries.json'));
 if (enquiryFile === dataFile) throw new Error('ENQUIRIES_FILE must be different from CONTENT_FILE.');
 const enquiries = await createEnquiryStore(enquiryFile, createNotifier());
+const turnstile = createTurnstileVerifier();
 const flushEnquiries = () => {void enquiries.flush().catch(() => console.error('Unable to update enquiry email queue. Check private storage permissions.'));};
 setInterval(flushEnquiries, 60000).unref();
 setImmediate(flushEnquiries);
@@ -136,11 +138,17 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, {authenticated:true});
       }
       if (path === '/api/enquiries' && req.method === 'POST') {
-        const ip = req.socket.remoteAddress;
+        const cfIp = typeof req.headers['cf-connecting-ip'] === 'string' ? req.headers['cf-connecting-ip'].split(',')[0].trim() : '';
+        const ip = cfIp || req.socket.remoteAddress;
         const prior = enquiryAttempts.get(ip);
         if (prior && prior.until > Date.now() && prior.count >= 10) return send(res, 429, {error:'Too many enquiries. Please wait 15 minutes or contact the academy directly.'});
         enquiryAttempts.set(ip,{count:prior && prior.until > Date.now() ? prior.count+1 : 1,until:prior && prior.until > Date.now() ? prior.until : Date.now()+900000});
-        const {record,duplicate} = await enquiries.submit(await body(req,16384));
+        const payload = await body(req,16384);
+        if (turnstile.enabled) {
+          const check = await turnstile.verify(payload?.turnstileToken, ip);
+          if (!check.ok) return send(res, 400, {error: check.error, fields: {turnstile: check.error}});
+        }
+        const {record,duplicate} = await enquiries.submit(payload);
         send(res, duplicate ? 200 : 201, {referenceId:record.referenceId,createdAt:record.createdAt});
         flushEnquiries();
         return;
@@ -211,8 +219,11 @@ const server = http.createServer(async (req, res) => {
       if (error.code === 'ENOENT' || error.code === 'ENOTDIR' || error.code === 'EISDIR') return send(res, 404, {error:'Not found.'});
       throw error;
     }
+    const extension = extname(file);
+    const cacheControl = extension === '.html' ? 'no-cache' : path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'public, max-age=3600';
     res.writeHead(200, {
-      'Content-Type':types[extname(file)] || 'application/octet-stream',
+      'Content-Type':types[extension] || 'application/octet-stream',
+      'Cache-Control':cacheControl,
       'X-Content-Type-Options':'nosniff',
       ...(route === '/admin' ? {'X-Robots-Tag':'noindex'} : {}),
     });
