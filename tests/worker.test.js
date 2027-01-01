@@ -81,3 +81,48 @@ test('worker serves /api/content, validates Turnstile + fields, and sends Resend
   const assetRes = await worker.fetch(new Request('https://akshar-academy.in/about'), env);
   assert.equal(await assetRes.text(), 'asset:/about');
 });
+
+test('worker serves /api/google-reviews fallback and live Places API data', async () => {
+  const baseEnv = {
+    APP_ORIGIN: 'https://akshar-academy.in',
+    ASSETS: { fetch: async () => new Response('ok', { status: 200 }) },
+  };
+
+  const fallbackWorker = createWorkerHandler(async () => {
+    throw new Error('Should not call external API without credentials');
+  });
+  const fallbackRes = await fallbackWorker.fetch(
+    new Request('https://akshar-academy.in/api/google-reviews'),
+    baseEnv
+  );
+  assert.equal(fallbackRes.status, 200);
+  assert.equal(fallbackRes.headers.get('cache-control'), 'no-store');
+  const fallbackJson = await fallbackRes.json();
+  assert.match(fallbackJson.googleMapsUri, /^https:\/\/www\.google\.com\/maps\/search\//);
+
+  const liveWorker = createWorkerHandler(async (url, init) => {
+    assert.match(url, /^https:\/\/places\.googleapis\.com\/v1\/places\/place-123$/);
+    assert.equal(init.headers['X-Goog-Api-Key'], 'key-abc');
+    return {
+      ok: true,
+      json: async () => ({
+        rating: 4.9,
+        userRatingCount: 120,
+        googleMapsUri: 'https://maps.google.com/?cid=1',
+        googleMapsLinks: { reviewsUri: 'https://maps.google.com/reviews' },
+        reviews: [{ name: 'r1', rating: 5, authorAttribution: { displayName: 'Parent A' } }],
+      }),
+    };
+  });
+  const liveRes = await liveWorker.fetch(
+    new Request('https://akshar-academy.in/api/google-reviews'),
+    { ...baseEnv, GOOGLE_PLACE_ID: 'place-123', GOOGLE_PLACES_API_KEY: 'key-abc' }
+  );
+  assert.equal(liveRes.status, 200);
+  assert.equal(liveRes.headers.get('cache-control'), 'public, max-age=600, s-maxage=3600');
+  const liveJson = await liveRes.json();
+  assert.equal(liveJson.rating, 4.9);
+  assert.equal(liveJson.userRatingCount, 120);
+  assert.equal(liveJson.googleMapsUri, 'https://maps.google.com/reviews');
+  assert.equal(liveJson.reviews.length, 1);
+});
