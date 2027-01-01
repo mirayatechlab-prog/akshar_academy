@@ -2,18 +2,19 @@ import defaultContent from '../src/data/defaultContent.json' with { type: 'json'
 import options from '../src/data/enquiryOptions.json' with { type: 'json' };
 import { buildAdminNotificationEmail, buildUserConfirmationEmail } from '../server/email-templates.js';
 import { createTurnstileVerifier } from '../server/turnstile.js';
+import { fetchGooglePlaceReviews } from '../server/google-reviews.js';
 
 const validEmail = (value) =>
   typeof value === 'string' &&
   value.length <= 254 &&
   /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/i.test(value);
 
-function json(status, body) {
+function json(status, body, cacheControl = 'no-store') {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       'Content-Type': 'application/json',
-      'Cache-Control': 'no-store',
+      'Cache-Control': cacheControl,
       'X-Content-Type-Options': 'nosniff',
     },
   });
@@ -94,6 +95,15 @@ export function createWorkerHandler(fetchImpl = fetch) {
 
       if (path === '/api/content' && request.method === 'GET') {
         return json(200, { content: defaultContent, revision: 'static' });
+      }
+
+      if (path === '/api/google-reviews' && request.method === 'GET') {
+        const result = await fetchGooglePlaceReviews(env, fetchImpl);
+        return json(
+          200,
+          result.data,
+          result.live ? 'public, max-age=600, s-maxage=3600' : 'no-store'
+        );
       }
 
       if (path === '/api/enquiries' && request.method === 'POST') {

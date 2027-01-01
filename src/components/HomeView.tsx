@@ -33,6 +33,7 @@ import { ResilientImage } from './ResilientImage';
 import { TopperPortrait } from './TopperPortrait';
 import { StudentProgress } from './StudentProgress';
 import { TopperStories } from './TopperStories';
+import { GoogleReviews } from './GoogleReviews';
 import { boardPerformance } from '../lib/boardPerformance';
 
 const LearningLab = lazy(() => import('./LearningLab'));
@@ -1106,7 +1107,6 @@ export function HomeView({
             </motion.div>
 
             <TopperStories toppers={content.toppers} />
-            {/* <GoogleReviews /> */}
           </div>
         </div>
       </section>
@@ -1191,7 +1191,8 @@ export function HomeView({
         contactActionLabel="Request Fee Sheet & Schedule"
       />
 
-      {/* SECTION 5: CAMPUS CULTURE & CONVERSION BAND */}
+
+      {/* SECTION 6: CAMPUS CULTURE & CONVERSION BAND */}
       <section className="relative overflow-hidden py-20 lg:py-24 bg-white border-t border-brand-border">
         <AcademicBgMotifs preset="campus" variant="light" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
@@ -1239,9 +1240,16 @@ export function HomeView({
             </ScrollReveal>
           </div>
 
+        </div>
+      </section>
+
+      <GoogleReviews />
+
+      <section aria-label="Admissions" className="bg-white pb-20 pt-12">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
           {/* Focused Conversion CTA Band */}
           <ScrollReveal delay={0.06}>
-            <div className="relative overflow-hidden mt-16 rounded-2xl bg-brand-ink text-white p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="relative overflow-hidden rounded-2xl bg-brand-ink text-white p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-dark-editorial-grid"

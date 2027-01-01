@@ -8,6 +8,7 @@ import { createEnquiryStore } from './enquiries.js';
 import { createNotifier } from './mail.js';
 import { enquiryStatuses } from './enquiry-schema.js';
 import { createTurnstileVerifier } from './turnstile.js';
+import { fetchGooglePlaceReviews } from './google-reviews.js';
 
 const port = Number(process.env.PORT || 3001);
 const password = process.env.ADMIN_PASSWORD;
@@ -49,28 +50,8 @@ setInterval(() => {
   for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key);
   for (const [key, value] of enquiryAttempts) if (value.until <= now) enquiryAttempts.delete(key);
 }, 60000).unref();
-const send = (res, status, body) => { res.writeHead(status, {'Content-Type':'application/json', 'Cache-Control':'no-store'}); res.end(JSON.stringify(body)); };
-const googlePlaceId = process.env.GOOGLE_PLACE_ID?.trim();
-const googlePlacesKey = process.env.GOOGLE_PLACES_API_KEY?.trim();
+const send = (res, status, body, cacheControl = 'no-store') => { res.writeHead(status, {'Content-Type':'application/json', 'Cache-Control':cacheControl}); res.end(JSON.stringify(body)); };
 let pendingGoogleReviews;
-
-async function loadGoogleReviews() {
-  const response = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(googlePlaceId)}`, {
-    headers: {
-      'X-Goog-Api-Key': googlePlacesKey,
-      'X-Goog-FieldMask': 'rating,userRatingCount,reviews,googleMapsUri,googleMapsLinks',
-    },
-    signal: AbortSignal.timeout(5000),
-  });
-  if (!response.ok) return null;
-  const place = await response.json();
-  return {
-    rating: place.rating,
-    userRatingCount: place.userRatingCount,
-    reviews: place.reviews,
-    googleMapsUri: place.googleMapsLinks?.reviewsUri || place.googleMapsUri,
-  };
-}
 
 async function body(req, maxBytes = 512000) {
   let bytes = 0; let exceeded = false; const chunks = [];
@@ -107,17 +88,11 @@ const server = http.createServer(async (req, res) => {
       const currentToken = token(req);
       const authenticated = (sessions.get(currentToken) || 0) > Date.now();
       if (path === '/api/google-reviews' && req.method === 'GET') {
-        const maps = new URL('https://www.google.com/maps/search/');
-        maps.searchParams.set('api', '1');
-        maps.searchParams.set('query', 'Akshar Academy Gotri Road Vadodara');
-        if (googlePlaceId) maps.searchParams.set('query_place_id', googlePlaceId);
-        const fallback = {googleMapsUri: maps.href};
-        if (!googlePlaceId || !googlePlacesKey) return send(res, 200, fallback);
-        pendingGoogleReviews ??= loadGoogleReviews().catch(() => null).finally(() => {
+        pendingGoogleReviews ??= fetchGooglePlaceReviews(process.env).finally(() => {
           pendingGoogleReviews = undefined;
         });
-        const place = await pendingGoogleReviews;
-        return send(res, 200, place || fallback);
+        const result = await pendingGoogleReviews;
+        return send(res, 200, result.data, result.live ? 'public, max-age=600' : 'no-store');
       }
       if (path === '/api/content' && req.method === 'GET') return send(res, 200, {content, revision});
       if (path === '/api/session' && req.method === 'GET') return send(res, 200, {authenticated});

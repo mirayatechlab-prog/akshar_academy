@@ -109,7 +109,7 @@ export const HERO_METRICS = [
   { value: '5–12', label: 'Core Academic Classes', sub: 'English & Gujarati Medium Batches' },
   { value: '15 Yrs', label: 'Founder’s Teaching Experience', sub: 'Arun Sir · Mathematics & Science' },
   { value: '98.0%', label: 'Class 10 Board Pass Rate', sub: '2026 Academic Session' },
-  { value: '18 Max', label: 'Students per Batch', sub: 'Guaranteed 1:1 doubt attention' },
+  { value: '36 Max', label: 'Students per Batch', sub: 'Guaranteed 1:1 doubt attention' },
 ];
 
 export const BENTO_PILLARS = [
